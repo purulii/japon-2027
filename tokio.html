@@ -92,7 +92,60 @@ h1 em{color:var(--red);font-style:italic}
  #legend{bottom:auto;top:56px;left:10px;right:52px;font-size:9.5px;gap:8px;padding:6px 8px}
  #routebox{left:10px;top:10px}#drag{display:none}
 }
-</style></head><body>
+</style><!--BRUTAL-UI--><meta name="theme-color" content="#07142e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('japon2027_theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<style>
+:root{--navy:#07142e;--navy2:#0d2148;--coral:#ff5a4e;--coral2:#ff8a5c;--gold:#f2c14e;--ink2:#eef3ff;--mut:#9fb0d0;--card:rgba(255,255,255,.065);--card2:rgba(255,255,255,.1);--line2:rgba(255,255,255,.13);--bg2:#07142e;--field:rgba(255,255,255,.08);--shadow:0 14px 34px rgba(0,0,0,.34)}
+html[data-theme=light]{--navy:#f4f6fb;--navy2:#ffffff;--ink2:#12203d;--mut:#5c6b88;--card:#ffffff;--card2:#eef2fb;--line2:#dbe3f2;--bg2:#f4f6fb;--field:#ffffff;--shadow:0 12px 30px rgba(18,32,61,.13)}
+*{scrollbar-width:thin}::selection{background:var(--gold);color:#07142e}
+button,input,select{font:inherit}
+#themeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3000;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:linear-gradient(145deg,var(--navy2),var(--navy));color:var(--ink2);font-size:20px;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s}
+#themeBtn:hover{transform:translateY(-2px) rotate(-8deg)}
+#bottomNav{display:none}
+@media(max-width:800px){
+ #bottomNav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2900;background:color-mix(in srgb,var(--navy2) 88%,transparent);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line2);border-radius:22px;padding:7px;box-shadow:var(--shadow)}
+ #bottomNav a{color:var(--mut);text-decoration:none;text-align:center;font-size:11px;font-weight:700;padding:7px 2px;border-radius:16px;transition:.18s}
+ #bottomNav a span{display:block;font-size:19px;line-height:1.15}
+ #bottomNav a.on{background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;box-shadow:0 8px 20px rgba(255,90,78,.35)}
+ #themeBtn{bottom:calc(88px + env(safe-area-inset-bottom));right:14px;width:42px;height:42px}
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pulseGold{0%,100%{box-shadow:0 0 0 0 rgba(242,193,78,.55)}50%{box-shadow:0 0 0 9px rgba(242,193,78,0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--cream:var(--navy);--paper:var(--navy2);--ink:var(--ink2);--mute:var(--mut);--red:var(--coral);--line:var(--line2);--dark:#0d2148;--hl:rgba(242,193,78,.14)}
+html[data-theme=light]{--dark:#12203d}
+#side{width:430px;background:radial-gradient(540px 300px at 10% -5%,rgba(255,90,78,.32),transparent 62%),radial-gradient(480px 260px at 105% 0,rgba(242,193,78,.2),transparent 60%),linear-gradient(180deg,var(--navy2),var(--navy));border-right:1px solid var(--line2)}
+.top{border:0;padding:18px 22px 8px}.logo{border-color:var(--gold);color:var(--gold);background:rgba(242,193,78,.12)}
+.badge{background:linear-gradient(135deg,var(--gold),#ffd97a);color:#07142e;border:0;border-radius:999px;font-weight:800}
+.gs{background:transparent;border:0;padding:6px 18px 10px}.gs .box{background:var(--field);border-color:var(--line2);border-radius:16px;box-shadow:var(--shadow)}
+.gs input{color:var(--ink2);padding:11px 4px}.gs .res{background:var(--navy2);border-color:var(--line2);border-radius:0 0 16px 16px}
+.gs .r{border-color:var(--line2);color:var(--ink2)}.gs .r:hover,.gs .r.sel{background:var(--card2)}.gs .r small{color:var(--mut)}
+#scroll{padding:0 20px 110px}.kick{color:var(--gold);font-weight:800}h1{color:var(--ink2);font-size:52px}h1 em{color:var(--coral)}
+.intro{color:var(--mut)} .stats{border-color:var(--line2);background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:15px 16px;justify-content:space-between}
+.stats b{font-size:20px}.prog{height:8px;background:rgba(127,145,180,.28);border-radius:99px}.prog div{background:linear-gradient(90deg,var(--coral),var(--gold));border-radius:99px}
+.hint{color:var(--mut)} .jh h2{color:var(--ink2)} #play{background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;border-radius:999px;padding:9px 14px;box-shadow:0 9px 20px rgba(255,90,78,.3)}
+.zone{background:var(--card);border:1px solid var(--line2);border-radius:19px;margin:0 0 10px;overflow:hidden;animation:rise .35s both;transition:transform .16s,border-color .16s}
+.zone:hover{transform:translateY(-2px);border-color:rgba(242,193,78,.55)}
+.zh{padding:14px}.zh:hover{background:var(--card2)}.zone.on .zh{background:var(--hl)}
+.zn{background:var(--navy2);border-color:var(--line2);color:var(--gold);width:34px;height:34px;font-weight:800}
+.zone.on .zn{background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;border-color:transparent}
+.places{padding:2px 14px 12px 60px}.pl{border-color:var(--line2);padding:9px 0}.pt b{font-size:14px}.pt .n{color:var(--mut)}
+.pl input,.sb input{accent-color:var(--coral);width:20px;height:20px}
+.stamp{background:rgba(242,193,78,.16);color:var(--gold);border:1px solid rgba(242,193,78,.35);font-weight:700}
+#routebox,#drag{background:rgba(7,20,46,.88);backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:999px;padding:9px 13px}
+#legend{background:color-mix(in srgb,var(--navy2) 90%,transparent);color:var(--ink2);border:1px solid var(--line2);border-radius:16px;backdrop-filter:blur(14px)}
+.tg{background:var(--card);color:var(--ink2);border-color:var(--line2);border-radius:999px;padding:6px 10px}.tg.on{background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;border-color:transparent}
+.pm{width:25px;height:25px;transition:transform .15s}.pm:hover{transform:scale(1.18);animation:pulseGold 1s infinite}
+.maplibregl-popup-content{background:var(--navy2);color:var(--ink2);border-radius:17px;box-shadow:var(--shadow)}.pop .n{color:var(--mut)}
+@media(max-width:800px){#side{height:68%;border-radius:26px 26px 0 0;box-shadow:0 -18px 44px rgba(0,0,0,.42)}#side.min{transform:translateY(calc(100% - 205px))}h1{font-size:39px}#scroll{padding-bottom:130px}#legend{top:58px}}
+</style><!--/BRUTAL-UI--></head><body>
 <div id="app">
 <aside id="side">
  <div id="handle"></div>
@@ -299,4 +352,45 @@ function flashEl(el){if(!el)return;el.scrollIntoView({behavior:"smooth",block:"c
   if(m){m.getElement().style.display="flex";map.flyTo({center:m.getLngLat(),zoom:16.3,pitch:62,duration:2200,essential:true,padding:{bottom:bottomPad()}});
    map.once("moveend",()=>{updPins();m.getElement().style.display="flex";if(!m.getPopup().isOpen())m.togglePopup()});if(mobile())side.classList.add("min")}});
 })();
-</script></body></html>
+</script><!--BRUTAL-UI-->
+<script>
+(function(){
+ const page=location.pathname.split('/').pop()||'index.html';
+ const nav=document.createElement('nav');nav.id='bottomNav';nav.setAttribute('aria-label','Navegación principal');
+ nav.innerHTML='<a data-p="index.html" href="index.html"><span>⌂</span>Inicio</a><a data-p="mapa.html" href="mapa.html"><span>🗾</span>Mapa</a><a data-p="lugares" href="mapa.html#lugares"><span>📍</span>Lugares</a><a data-p="sellos" href="mapa.html#sellos"><span>🚉</span>Sellos</a>';
+ document.body.appendChild(nav);
+ let active=page; if(location.hash==='#lugares')active='lugares'; if(location.hash==='#sellos')active='sellos';
+ nav.querySelectorAll('a').forEach(a=>{if(a.dataset.p===active)a.classList.add('on')});
+ const btn=document.createElement('button');btn.id='themeBtn';btn.type='button';btn.setAttribute('aria-label','Cambiar tema claro u oscuro');
+ const paint=()=>btn.textContent=document.documentElement.dataset.theme==='light'?'🌙':'☀️';paint();
+ btn.onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('japon2027_theme',t)}catch(e){}paint()};
+ document.body.appendChild(btn);
+ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+ // Deep links into mapa filters
+ function applyHash(){
+   if(page!=='mapa.html')return;
+   const side=document.getElementById('side'); if(side)side.classList.remove('min');
+   if(location.hash==='#sellos'){const s=document.getElementById('stampf');if(s&&!s.value){s.value='secular';s.dispatchEvent(new Event('change',{bubbles:true}));}}
+   if(location.hash==='#lugares'){const q=document.getElementById('q');setTimeout(()=>q&&q.focus({preventScroll:true}),350);}
+ }
+ setTimeout(applyHash,250); addEventListener('hashchange',applyHash);
+ // Pin -> card (mapa .pin/.sp, tokio .pm)
+ document.addEventListener('click',e=>{
+   const pin=e.target.closest('.pin,.sp,.pm'); if(!pin)return;
+   const n=(pin.textContent||'').replace(/[^0-9]/g,''); if(!n)return;
+   const find=()=>[...document.querySelectorAll('.item,.pl')].find(el=>{const b=el.querySelector('.num,.dot');return b&&b.textContent.trim()===n});
+   let card=find();
+   if(!card && typeof showAll==='function'){try{const sf=document.getElementById('stampf');if(sf)sf.value='';showAll()}catch(err){} setTimeout(()=>{card=find();if(card)go(card)},80);return;}
+   if(card)go(card);
+   function go(c){const side=document.getElementById('side');if(side)side.classList.remove('min');c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('hl');void c.offsetWidth;c.classList.add('hl');}
+ },true);
+ // Live result count + sticky city offset on mapa
+ const list=document.getElementById('list'),filters=document.getElementById('filters');
+ if(list&&filters){
+   const line=document.createElement('div');line.id='countLine';filters.prepend(line);
+   const upd=()=>{const c=list.querySelectorAll('.item').length;line.textContent=c+' de 181 lugares visibles';document.documentElement.style.setProperty('--filterH',filters.offsetHeight+'px')};
+   new MutationObserver(upd).observe(list,{childList:true});addEventListener('resize',upd);setTimeout(upd,300);
+ }
+})();
+</script>
+<!--/BRUTAL-UI--></body></html>

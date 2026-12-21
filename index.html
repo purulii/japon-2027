@@ -1,25 +1,98 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Japón Nov 2027 · v2.8</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Japón Nov 2027 · v2.8 brutal</title>
+<meta name="description" content="Mapa interactivo del viaje: 181 lugares, sellos seculares y goshuin, Tokio 3D y noviembre marcado BEST.">
 <meta property="og:title" content="Japón · Nov 2027 · v2.8">
-<meta property="og:description" content="Mapa del viaje: 181 lugares, sellos seculares y goshuin, Tokio 3D y noviembre marcado BEST.">
-<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;background:#111;color:#eee}a{display:block;margin:14px 0;padding:18px;border-radius:12px;background:#c0392b;color:#fff;text-decoration:none;font-size:1.15em}a.alt{background:#333}small{color:#aaa}.v{display:inline-block;background:#fff;color:#c0392b;font-weight:800;font-size:.55em;padding:3px 9px;border-radius:10px;vertical-align:middle}p{color:#ccc;font-size:.95em;line-height:1.45}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95em}td,th{border-bottom:1px solid #333;padding:7px 6px;text-align:left}.best{color:#7ee787;font-weight:800}.good{color:#ffd166;font-weight:700}.no{color:#ff7b72}</style></head>
-<body><h1>🇯🇵 Japón · Nov 2027 <span class="v">v2.8</span></h1>
-<p><b>181 lugares</b> numerados + 45 sub-lugares. Los números viejos no cambiaron.</p>
-<a href="mapa.html">🗾 Mapa interactivo v2.8 (todas las ciudades)</a>
-<a href="tokio.html">🗼 Tokio 3D (Play ruta) · v2.8</a>
-<a class="alt" href="https://drive.google.com/file/d/1xug4gqJJ7Xzix-yEFKzeHHG3m50OPEvR/view?usp=drivesdk">📄 Mapa en PDF v2.3 (Google Drive)</a>
+<meta property="og:description" content="181 lugares, sellos, mapa interactivo y Tokio 3D. Noviembre: clima, otoño y Fuji en BEST.">
+<meta name="theme-color" content="#07142e">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('japon2027_theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<style>
+:root{--navy:#07142e;--navy2:#0d2148;--coral:#ff5a4e;--coral2:#ff8a5c;--gold:#f2c14e;--ink:#eef3ff;--mut:#9fb0d0;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);--shadow:0 18px 44px rgba(0,0,0,.36)}
+html[data-theme=light]{--navy:#f4f6fb;--navy2:#fff;--ink:#12203d;--mut:#5c6b88;--card:#fff;--line:#dbe3f2;--shadow:0 16px 38px rgba(18,32,61,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;color:var(--ink);background:radial-gradient(760px 420px at 8% -6%,rgba(255,90,78,.38),transparent 62%),radial-gradient(700px 400px at 102% 2%,rgba(242,193,78,.24),transparent 60%),linear-gradient(180deg,var(--navy2),var(--navy));min-height:100dvh}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 120px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.13em;text-transform:uppercase;font-size:12px}.brand b{color:var(--gold)}
+.ver{background:linear-gradient(135deg,var(--gold),#ffd97a);color:#07142e;font-weight:900;padding:5px 11px;border-radius:999px;font-size:12px;box-shadow:0 8px 20px rgba(242,193,78,.28)}
+.hero{padding:42px 0 24px;animation:rise .5s both}.kick{color:var(--gold);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(48px,11vw,96px);line-height:.94;letter-spacing:-.045em;margin:12px 0}h1 em{color:var(--coral);font-style:normal}
+.lede{color:var(--mut);font-size:clamp(16px,2.6vw,20px);line-height:1.55;max-width:680px}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.count div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;min-width:92px;backdrop-filter:blur(12px)}
+.count b{display:block;font-size:28px;line-height:1}.count span{color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.cta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.cta a{display:block;text-decoration:none;color:#fff;border-radius:22px;padding:20px;min-height:132px;box-shadow:var(--shadow);transition:transform .18s,filter .18s;position:relative;overflow:hidden}
+.cta a:hover{transform:translateY(-4px);filter:brightness(1.06)}.cta a:active{transform:scale(.98)}
+.cta .ico{font-size:34px}.cta b{display:block;font-size:21px;margin:12px 0 5px}.cta span{opacity:.88;font-size:13.5px;line-height:1.4}
+.a1{background:linear-gradient(145deg,#ff5a4e,#c81e3a)}.a2{background:linear-gradient(145deg,#173d7d,#07142e)}.a3{background:linear-gradient(145deg,#8a6414,#3a2a05)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,.14)}
+.stat b{display:block;font-size:34px;line-height:1}.stat span{color:var(--mut);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.bar{height:10px;background:rgba(127,145,180,.28);border-radius:99px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--gold));border-radius:99px;transition:width .6s}
+h2{font-size:clamp(27px,5vw,40px);letter-spacing:-.03em;margin:34px 0 14px}
+.nov{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.nov div{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;transition:transform .16s}.nov div:hover{transform:translateY(-3px)}
+.nov span{color:var(--mut);font-size:13px}.nov b{display:block;font-size:22px;margin-top:7px}.best{color:#52e39a}.good{color:var(--gold)}.no{color:#ff8b80}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;font-size:13px}
+.panel p{color:var(--mut);line-height:1.6}.panel b{color:var(--ink)}
+.foot{color:var(--mut);font-size:12.5px;margin-top:26px;line-height:1.6}
+#themeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3000;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--navy2);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
+#bottomNav{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:800px){.cta{grid-template-columns:1fr}.cta a{min-height:0}.stats,.nov{grid-template-columns:repeat(2,1fr)}.hero{padding-top:28px}
+#bottomNav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2900;background:color-mix(in srgb,var(--navy2) 88%,transparent);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;padding:7px;box-shadow:var(--shadow)}
+#bottomNav a{color:var(--mut);text-decoration:none;text-align:center;font-size:11px;font-weight:700;padding:7px 2px;border-radius:16px}#bottomNav a span{display:block;font-size:19px;line-height:1.15}
+#bottomNav a.on{background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff}#themeBtn{bottom:calc(88px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div class="brand">🇯🇵 Japón <b>Nov 2027</b></div><span class="ver">v2.8 · UI brutal</span></div>
+<section class="hero"><div class="kick">Ramón · Jon · Jerry · Hiramdie · Cristina · Eli</div>
+<h1>¡Pa' <em>Japón!</em></h1>
+<p class="lede"><b>181 lugares</b> numerados + 45 sub-lugares, sellos seculares y goshuin, mapa interactivo y Tokio en 3D. Los números viejos no cambiaron.</p>
+<div class="count" aria-label="Countdown a noviembre 2027"><div><b id="cd">—</b><span>días</span></div><div><b id="ch">—</b><span>horas</span></div><div><b id="cm">—</b><span>minutos</span></div><div><b>Nov</b><span>2027</span></div></div>
+</section>
+<nav class="cta">
+<a class="a1" href="mapa.html"><span class="ico">🗾</span><b>Mapa interactivo</b><span>Todas las ciudades, búsqueda, filtros y checks que se guardan.</span></a>
+<a class="a2" href="tokio.html"><span class="ico">🗼</span><b>Tokio 3D</b><span>Play ruta, satélite, terreno y edificios en 3D.</span></a>
+<a class="a3" href="https://drive.google.com/file/d/1xug4gqJJ7Xzix-yEFKzeHHG3m50OPEvR/view?usp=drivesdk"><span class="ico">📄</span><b>PDF en Drive</b><span>Mapa en PDF v2.3 mientras llega la v2.8.</span></a>
+</nav>
+<section class="stats">
+<div class="stat"><b>181</b><span>lugares</span></div><div class="stat"><b>45</b><span>sub-lugares</span></div>
+<div class="stat"><b>🚉 57</b><span>sellos seculares</span></div><div class="stat"><b>⛩️ 28</b><span>goshuin</span></div>
+</section>
+<section class="panel"><b id="progTxt">Tu progreso se guarda en este teléfono.</b><div class="bar"><i id="progBar"></i></div></section>
 <h2>Noviembre 2027</h2>
-<table>
-<tr><th>Qué</th><th>Noviembre</th></tr>
-<tr><td>Clima</td><td class="best">BEST</td></tr>
-<tr><td>Colores de otoño</td><td class="best">BEST</td></tr>
-<tr><td>Ver el Mt. Fuji</td><td class="best">BEST</td></tr>
-<tr><td>Festivales y eventos</td><td class="good">GOOD</td></tr>
-<tr><td>Gastar menos</td><td class="no">NO</td></tr>
-<tr><td>Evitar multitudes</td><td class="no">NO</td></tr>
-<tr><td>Sakura</td><td class="no">NO</td></tr>
-<tr><td>Nieve</td><td class="no">NO</td></tr>
-</table>
-<p><b>Nuevo en v2.8:</b> sellos investigados en todos los lugares, con badge 🚉 S secular, ⛩️ G goshuin, S+G ambos, ? por confirmar o 🚫 sin sello, dónde se consigue, precio y filtro por tipo de sello. Correcciones: Cafe Mai:lish (#158), incienso de Sengakuji ¥500 (#162), sello físico en Inamuragasaki para Kamakurakōkōmae (#164), sellos de Takayama Ukon (#170) y goshuin de Ikegami Honmon-ji (#171).<br>
-<b>Lugares nuevos:</b> tumba de Kawakami Gensai (#171), Hands Shinjuku (#172), Liquor Off Hachioji Owada (#173), Shot Bar Zoetrope (#174), 3grapes en Yoyogi (#175), Katashimo Winery (#176), Chinya en Asakusa (#177), Steak Misono en Shinjuku (#178), Mishima-tei (#179) y Sukiyaki Iroha (#180) en Kioto, y Hariju en Dotonbori (#181).<br>
-<b>v2.4:</b> Steins;Gate en Akihabara (#157–159), Evangelion Store en Ikebukuro (#160), kiln THE BEER HOUSE en Shibuya (#161), tumbas de los 47 ronin (#162), Takaragawa Onsen en Minakami (#163), Kamakura (#164–169) y Takayama Ukon en Takatsuki (#170).</p>
-<small>Los checks se guardan en el navegador de cada teléfono y siguen igualitos.</small></body></html>
+<section class="nov">
+<div><span>Clima</span><b class="best">BEST</b></div><div><span>Colores de otoño</span><b class="best">BEST</b></div>
+<div><span>Ver el Mt. Fuji</span><b class="best">BEST</b></div><div><span>Festivales y eventos</span><b class="good">GOOD</b></div>
+<div><span>Gastar menos</span><b class="no">NO</b></div><div><span>Evitar multitudes</span><b class="no">NO</b></div>
+<div><span>Sakura</span><b class="no">NO</b></div><div><span>Nieve</span><b class="no">NO</b></div>
+</section>
+<h2>Lo nuevo</h2>
+<div class="chips"><span>#171 Kawakami Gensai</span><span>#172 Hands Shinjuku</span><span>#173 Liquor Off</span><span>#174 Shot Bar Zoetrope</span><span>#175 3grapes</span><span>#176 Katashimo Winery</span><span>#177 Chinya</span><span>#178 Steak Misono</span><span>#179 Mishima-tei</span><span>#180 Sukiyaki Iroha</span><span>#181 Hariju</span></div>
+<section class="panel" style="margin-top:14px"><p><b>Sellos en todos los lugares:</b> 🚉 S secular · ⛩️ G goshuin · S+G ambos · ? por confirmar · 🚫 sin sello, con dónde se consigue, precio y filtro por tipo de sello en el mapa.</p>
+<p><b>Correcciones:</b> Cafe Mai:lish (#158), incienso de Sengakuji ¥500 (#162), sello físico en Inamuragasaki para Kamakurakōkōmae (#164), sellos de Takayama Ukon (#170) y goshuin de Ikegami Honmon-ji (#171).</p></section>
+<p class="foot">Añade esta página a la pantalla de inicio y se abre como app. Los checks se guardan en el navegador de cada teléfono y siguen igualitos.</p>
+</main>
+<script>
+(function(){
+ const target=new Date('2027-11-01T00:00:00+09:00');
+ function tick(){let ms=Math.max(0,target-Date.now());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+ cd.textContent=d;ch.textContent=h;cm.textContent=m;} tick();setInterval(tick,30000);
+ try{const raw=localStorage.getItem('japon2027_checks_v2.0');const d=raw?JSON.parse(raw):{};const done=Object.values(d).filter(Boolean).length;
+  progTxt.textContent=done?('Llevas '+done+' checks marcados en este teléfono.'):'Tu progreso se guarda en este teléfono.';
+  progBar.style.width=Math.min(100,done/226*100)+'%';}catch(e){}
+})();
+</script>
+<!--BRUTAL-UI--><script>
+(function(){
+ const nav=document.createElement('nav');nav.id='bottomNav';nav.setAttribute('aria-label','Navegación principal');
+ nav.innerHTML='<a class="on" href="index.html"><span>⌂</span>Inicio</a><a href="mapa.html"><span>🗾</span>Mapa</a><a href="mapa.html#lugares"><span>📍</span>Lugares</a><a href="mapa.html#sellos"><span>🚉</span>Sellos</a>';
+ document.body.appendChild(nav);
+ const btn=document.createElement('button');btn.id='themeBtn';btn.type='button';btn.setAttribute('aria-label','Cambiar tema claro u oscuro');
+ const paint=()=>btn.textContent=document.documentElement.dataset.theme==='light'?'🌙':'☀️';paint();
+ btn.onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('japon2027_theme',t)}catch(e){}paint()};
+ document.body.appendChild(btn);
+ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script><!--/BRUTAL-UI-->
+</body></html>
