@@ -1,4 +1,4 @@
-const CACHE = 'japon2027-ui-v29';
+const CACHE = 'japon2027-ui-v30';
 const SHELL = ['./', './index.html', './mapa.html', './tokio.html', './manifest.json', './icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

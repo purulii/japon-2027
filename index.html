@@ -1,50 +1,116 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Japón Nov 2027 · v2.9 brutal</title>
+<title>Japón Nov 2027 · v3.0 estilo japonés</title>
 <meta name="description" content="Mapa interactivo del viaje: 184 lugares, sellos seculares y goshuin, Tokio 3D y noviembre marcado BEST.">
-<meta property="og:title" content="Japón · Nov 2027 · v2.9">
+<meta property="og:title" content="Japón · Nov 2027 · v3.0">
 <meta property="og:description" content="184 lugares, sellos, mapa interactivo y Tokio 3D. Noviembre: clima, otoño y Fuji en BEST.">
-<meta name="theme-color" content="#07142e">
+<meta name="theme-color" content="#f6efe0">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('japon2027_theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
-<style>
-:root{--navy:#07142e;--navy2:#0d2148;--coral:#ff5a4e;--coral2:#ff8a5c;--gold:#f2c14e;--ink:#eef3ff;--mut:#9fb0d0;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);--shadow:0 18px 44px rgba(0,0,0,.36)}
-html[data-theme=light]{--navy:#f4f6fb;--navy2:#fff;--ink:#12203d;--mut:#5c6b88;--card:#fff;--line:#dbe3f2;--shadow:0 16px 38px rgba(18,32,61,.14)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;color:var(--ink);background:radial-gradient(760px 420px at 8% -6%,rgba(255,90,78,.38),transparent 62%),radial-gradient(700px 400px at 102% 2%,rgba(242,193,78,.24),transparent 60%),linear-gradient(180deg,var(--navy2),var(--navy));min-height:100dvh}
-.wrap{max-width:980px;margin:0 auto;padding:22px 16px 120px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.13em;text-transform:uppercase;font-size:12px}.brand b{color:var(--gold)}
-.ver{background:linear-gradient(135deg,var(--gold),#ffd97a);color:#07142e;font-weight:900;padding:5px 11px;border-radius:999px;font-size:12px;box-shadow:0 8px 20px rgba(242,193,78,.28)}
-.hero{padding:42px 0 24px;animation:rise .5s both}.kick{color:var(--gold);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(48px,11vw,96px);line-height:.94;letter-spacing:-.045em;margin:12px 0}h1 em{color:var(--coral);font-style:normal}
-.lede{color:var(--mut);font-size:clamp(16px,2.6vw,20px);line-height:1.55;max-width:680px}
-.count{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.count div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;min-width:92px;backdrop-filter:blur(12px)}
-.count b{display:block;font-size:28px;line-height:1}.count span{color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
-.cta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.cta a{display:block;text-decoration:none;color:#fff;border-radius:22px;padding:20px;min-height:132px;box-shadow:var(--shadow);transition:transform .18s,filter .18s;position:relative;overflow:hidden}
-.cta a:hover{transform:translateY(-4px);filter:brightness(1.06)}.cta a:active{transform:scale(.98)}
-.cta .ico{font-size:34px}.cta b{display:block;font-size:21px;margin:12px 0 5px}.cta span{opacity:.88;font-size:13.5px;line-height:1.4}
-.a1{background:linear-gradient(145deg,#ff5a4e,#c81e3a)}.a2{background:linear-gradient(145deg,#173d7d,#07142e)}.a3{background:linear-gradient(145deg,#8a6414,#3a2a05)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
-.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,.14)}
-.stat b{display:block;font-size:34px;line-height:1}.stat span{color:var(--mut);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-.bar{height:10px;background:rgba(127,145,180,.28);border-radius:99px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--gold));border-radius:99px;transition:width .6s}
-h2{font-size:clamp(27px,5vw,40px);letter-spacing:-.03em;margin:34px 0 14px}
-.nov{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.nov div{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;transition:transform .16s}.nov div:hover{transform:translateY(-3px)}
-.nov span{color:var(--mut);font-size:13px}.nov b{display:block;font-size:22px;margin-top:7px}.best{color:#52e39a}.good{color:var(--gold)}.no{color:#ff8b80}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;font-size:13px}
-.panel p{color:var(--mut);line-height:1.6}.panel b{color:var(--ink)}
-.foot{color:var(--mut);font-size:12.5px;margin-top:26px;line-height:1.6}
-#themeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3000;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--navy2);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('japon2027_theme_v3')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet"><style>
+:root{--paper:#f6efe0;--paper2:#fbf7ec;--card:#fffdf6;--ink:#2c2620;--mut:#7d7060;--line:#e0d2b6;
+--shu:#c2402a;--shu-d:#9e3120;--ai:#2f4d6e;--kin:#a97e2f;--matcha:#5d7350;--field:#fffdf6;
+--shadow:0 10px 28px rgba(90,64,32,.13);--serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+--sans:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif}
+html[data-theme=dark]{--paper:#201b15;--paper2:#282219;--card:#2c261d;--ink:#f1e8d6;--mut:#b7a88f;--line:#4a3f2e;
+--shu:#e07052;--shu-d:#e07052;--ai:#93b4d6;--kin:#d3a856;--matcha:#9db98d;--field:#332b20;
+--shadow:0 12px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box;scrollbar-width:thin}::selection{background:var(--shu);color:#fff}
+button,input,select{font:inherit}
+body{font-family:var(--sans);color:var(--ink);
+background:
+ radial-gradient(560px 340px at 92% -8%,rgba(194,64,42,.13),transparent 62%),
+ radial-gradient(520px 320px at -10% 4%,rgba(47,77,110,.10),transparent 60%),
+ repeating-radial-gradient(circle at 0 0,transparent 0 34px,rgba(169,126,47,.045) 34px 35px),
+ linear-gradient(180deg,var(--paper2),var(--paper))}
+#themeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3000;width:46px;height:46px;
+border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;cursor:pointer;
+box-shadow:var(--shadow);transition:transform .18s}
+#themeBtn:hover{transform:translateY(-2px)}
 #bottomNav{display:none}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(max-width:800px){.cta{grid-template-columns:1fr}.cta a{min-height:0}.stats,.nov{grid-template-columns:repeat(2,1fr)}.hero{padding-top:28px}
-#bottomNav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2900;background:color-mix(in srgb,var(--navy2) 88%,transparent);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;padding:7px;box-shadow:var(--shadow)}
-#bottomNav a{color:var(--mut);text-decoration:none;text-align:center;font-size:11px;font-weight:700;padding:7px 2px;border-radius:16px}#bottomNav a span{display:block;font-size:19px;line-height:1.15}
-#bottomNav a.on{background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff}#themeBtn{bottom:calc(88px + env(safe-area-inset-bottom))}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:800px){
+#bottomNav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:12px;right:12px;
+bottom:calc(10px + env(safe-area-inset-bottom));z-index:2900;background:color-mix(in srgb,var(--card) 92%,transparent);
+backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow)}
+#bottomNav a{color:var(--mut);text-decoration:none;text-align:center;font-size:11px;font-weight:700;padding:7px 2px;border-radius:13px}
+#bottomNav a span{display:block;font-size:18px;line-height:1.2}
+#bottomNav a.on{background:var(--shu);color:#fff}
+#themeBtn{bottom:calc(88px + env(safe-area-inset-bottom));width:42px;height:42px}}
+.gs{position:relative;z-index:900}
+.gs .box{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:var(--field);
+padding:0 4px 0 12px;box-shadow:0 4px 14px rgba(90,64,32,.07)}
+.gs .box:focus-within{border-color:var(--shu)}
+.gs input{flex:1;min-width:0;border:0;outline:0;font-size:16px;padding:10px 4px;background:transparent;color:var(--ink)}
+.gs input::placeholder{color:var(--mut)}
+.gs .x{border:0;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:50%;width:26px;height:26px;
+font-size:15px;line-height:26px;cursor:pointer;color:var(--mut);display:none;flex:none}
+.gs.has .x{display:block}
+.gs .res{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--card);border:1px solid var(--line);
+border-radius:14px;box-shadow:var(--shadow);max-height:min(60vh,420px);overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.gs.open .res{display:block}
+.gs .r{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px;line-height:1.3;color:var(--ink)}
+.gs .r:last-child{border-bottom:0}
+.gs .r:hover,.gs .r.sel{background:color-mix(in srgb,var(--shu) 8%,var(--card))}
+.gs .r .bd{flex:none;font-size:10px;font-weight:700;color:#fff;border-radius:4px;padding:2px 5px;margin-top:1px;min-width:26px;text-align:center}
+.gs .r .tx{flex:1;min-width:0}.gs .r small{display:block;color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs .r mark{background:#f3d98b;color:#2c2620;padding:0;border-radius:2px}
+.gs .none{padding:11px;color:var(--mut);font-size:13px}
+.hl{animation:hlf 2.4s ease}@keyframes hlf{0%,60%{background:#f6df9e}100%{background:transparent}}
+.stamp{font-size:11px;background:color-mix(in srgb,var(--ai) 9%,var(--card));color:var(--ai);
+border:1px solid color-mix(in srgb,var(--ai) 38%,transparent);border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap;font-weight:700}
+.flag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;color:#fff;margin-left:4px;vertical-align:1px;letter-spacing:.02em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+html{scroll-behavior:smooth}body{margin:0;min-height:100dvh}
+.wrap{max-width:920px;margin:0 auto;padding:26px 18px 120px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:12px}.brand b{color:var(--shu)}
+.ver{background:var(--shu);color:#fff;font-weight:800;padding:6px 11px;border-radius:6px;font-size:12px;
+transform:rotate(-2deg);box-shadow:0 6px 16px rgba(194,64,42,.3);letter-spacing:.04em}
+.hero{padding:46px 0 26px;position:relative}
+.hero::before{content:"日本 · 二〇二七";position:absolute;right:2px;top:34px;writing-mode:vertical-rl;
+font-family:var(--serif);font-size:15px;letter-spacing:.42em;color:color-mix(in srgb,var(--shu) 62%,transparent)}
+.hero::after{content:"";position:absolute;right:56px;top:26px;width:118px;height:118px;border-radius:50%;
+background:radial-gradient(circle,rgba(194,64,42,.20),rgba(194,64,42,.05) 68%,transparent 72%);pointer-events:none}
+.kick{color:var(--shu);font-weight:900;letter-spacing:.15em;text-transform:uppercase;font-size:12px}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(52px,11vw,92px);line-height:1.02;letter-spacing:.01em;margin:14px 0}
+h1 em{color:var(--shu);font-style:normal}
+.lede{color:var(--mut);font-size:clamp(16px,2.6vw,19px);line-height:1.65;max-width:640px}
+.lede b{color:var(--ink)}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 4px}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:94px;text-align:center;box-shadow:0 4px 14px rgba(90,64,32,.06)}
+.count b{display:block;font-family:var(--serif);font-size:29px;line-height:1.1}
+.count span{color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.cta{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.cta a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);
+border-top:4px solid var(--shu);border-radius:16px;padding:20px;min-height:138px;box-shadow:0 6px 20px rgba(90,64,32,.08);
+transition:transform .18s,box-shadow .18s}
+.cta a:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.cta a:active{transform:scale(.985)}
+.cta .ico{font-size:32px}.cta b{display:block;font-family:var(--serif);font-size:21px;margin:12px 0 6px}
+.cta span{color:var(--mut);font-size:13.5px;line-height:1.5}
+.a2{border-top-color:var(--ai)!important}.a3{border-top-color:var(--kin)!important}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}
+.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(90,64,32,.07)}
+.stat{text-align:center;border-style:dashed}
+.stat b{display:block;font-family:var(--serif);font-size:33px;line-height:1.1}
+.stat span{color:var(--mut);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.bar{height:9px;background:color-mix(in srgb,var(--line) 65%,transparent);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--kin),var(--shu));border-radius:99px;transition:width .6s}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,5vw,36px);margin:38px 0 16px;padding-left:14px;
+border-left:5px solid var(--shu);line-height:1.15}
+.nov{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.nov div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.nov span{color:var(--mut);font-size:13px}.nov b{display:block;font-family:var(--serif);font-size:21px;margin-top:6px;letter-spacing:.03em}
+.best{color:var(--matcha)}.good{color:var(--kin)}.no{color:var(--shu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px}
+.panel p{color:var(--mut);line-height:1.65}.panel b{color:var(--ink)}
+.foot{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.65;text-align:center}
+@media(max-width:800px){.cta{grid-template-columns:1fr}.cta a{min-height:0}.stats,.nov{grid-template-columns:repeat(2,1fr)}
+.hero{padding-top:32px}.hero::after{right:34px;width:88px;height:88px}}
 </style></head>
 <body><main class="wrap">
-<div class="top"><div class="brand">🇯🇵 Japón <b>Nov 2027</b></div><span class="ver">v2.9 · UI brutal</span></div>
+<div class="top"><div class="brand">🇯🇵 Japón <b>Nov 2027</b></div><span class="ver">v3.0 · 日本</span></div>
 <section class="hero"><div class="kick">Ramón · Jon · Jerry · Hiramdie · Cristina · Eli</div>
 <h1>¡Pa' <em>Japón!</em></h1>
 <p class="lede"><b>184 lugares</b> numerados + 47 sub-lugares, sellos seculares y goshuin, mapa interactivo y Tokio en 3D. Los números viejos no cambiaron.</p>
@@ -70,6 +136,7 @@ h2{font-size:clamp(27px,5vw,40px);letter-spacing:-.03em;margin:34px 0 14px}
 <h2>Lo nuevo</h2>
 <div class="chips"><span>#171 Kawakami Gensai</span><span>#172 Hands Shinjuku</span><span>#173 Liquor Off</span><span>#174 Shot Bar Zoetrope</span><span>#175 3grapes</span><span>#176 Katashimo Winery</span><span>#177 Chinya</span><span>#178 Steak Misono</span><span>#179 Mishima-tei</span><span>#180 Sukiyaki Iroha</span><span>#181 Hariju</span><span>#182 Samurai Honor (Osaka)</span><span>#183 Armadura en Domyōji</span><span>#184 Samurai Ninja Museum Asakusa</span></div>
 <section class="panel" style="margin-top:14px"><p><b>Sellos en todos los lugares:</b> 🚉 S secular · ⛩️ G goshuin · S+G ambos · ? por confirmar · 🚫 sin sello, con dónde se consigue, precio y filtro por tipo de sello en el mapa.</p>
+<p><b>Nuevo en v3.0:</b> rediseño completo estilo japonés washi, más recogido y fácil de leer de día; mismos 184 lugares, números y checks de siempre.</p>
 <p><b>Correcciones:</b> Cafe Mai:lish (#158), incienso de Sengakuji ¥500 (#162), sello físico en Inamuragasaki para Kamakurakōkōmae (#164), sellos de Takayama Ukon (#170) y goshuin de Ikegami Honmon-ji (#171).</p></section>
 <p class="foot">Añade esta página a la pantalla de inicio y se abre como app. Los checks se guardan en el navegador de cada teléfono y siguen igualitos.</p>
 </main>
@@ -83,16 +150,16 @@ h2{font-size:clamp(27px,5vw,40px);letter-spacing:-.03em;margin:34px 0 14px}
   progBar.style.width=Math.min(100,done/226*100)+'%';}catch(e){}
 })();
 </script>
-<!--BRUTAL-UI--><script>
+<!--WASHI-UI--><script>
 (function(){
  const nav=document.createElement('nav');nav.id='bottomNav';nav.setAttribute('aria-label','Navegación principal');
  nav.innerHTML='<a class="on" href="index.html"><span>⌂</span>Inicio</a><a href="mapa.html"><span>🗾</span>Mapa</a><a href="mapa.html#lugares"><span>📍</span>Lugares</a><a href="mapa.html#sellos"><span>🚉</span>Sellos</a>';
  document.body.appendChild(nav);
  const btn=document.createElement('button');btn.id='themeBtn';btn.type='button';btn.setAttribute('aria-label','Cambiar tema claro u oscuro');
  const paint=()=>btn.textContent=document.documentElement.dataset.theme==='light'?'🌙':'☀️';paint();
- btn.onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('japon2027_theme',t)}catch(e){}paint()};
+ btn.onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('japon2027_theme_v3',t)}catch(e){}paint()};
  document.body.appendChild(btn);
  if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
-</script><!--/BRUTAL-UI-->
+</script><!--/WASHI-UI-->
 </body></html>
