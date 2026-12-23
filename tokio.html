@@ -2,24 +2,26 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tokio en Noviembre · v3.0</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
-:root{--paper:#f6efe0;--paper2:#fbf7ec;--card:#fffdf6;--ink:#2c2620;--mut:#7d7060;--line:#e0d2b6;
---shu:#c2402a;--shu-d:#9e3120;--ai:#2f4d6e;--kin:#a97e2f;--matcha:#5d7350;--field:#fffdf6;
---shadow:0 10px 28px rgba(90,64,32,.13);--serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
---sans:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif}
-html[data-theme=dark]{--paper:#201b15;--paper2:#282219;--card:#2c261d;--ink:#f1e8d6;--mut:#b7a88f;--line:#4a3f2e;
---shu:#e07052;--shu-d:#e07052;--ai:#93b4d6;--kin:#d3a856;--matcha:#9db98d;--field:#332b20;
+:root{--paper:#fff5eb;--paper2:#fffaf3;--card:#fffdf9;--ink:#4a2e1b;--mut:#8a6f57;--line:#f0dcc4;
+--shu:#e85d04;--shu-d:#c24e02;--ai:#a05c2c;--kin:#e08a3c;--matcha:#5d7350;--field:#fffdf9;
+--shadow:0 10px 28px rgba(90,64,32,.13);--serif:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif}
+html[data-theme=dark]{--paper:#241a12;--paper2:#2d2117;--card:#33261a;--ink:#f7e8d8;--mut:#c4a98d;--line:#4f3a28;
+--shu:#f47a2a;--shu-d:#f47a2a;--ai:#d9a05b;--kin:#f0a24a;--matcha:#9db98d;--field:#3a2b1d;
 --shadow:0 12px 30px rgba(0,0,0,.45)}
 *{box-sizing:border-box;scrollbar-width:thin}::selection{background:var(--shu);color:#fff}
 button,input,select{font:inherit}
 body{font-family:var(--sans);color:var(--ink);
 background:
- radial-gradient(560px 340px at 92% -8%,rgba(194,64,42,.13),transparent 62%),
- radial-gradient(520px 320px at -10% 4%,rgba(47,77,110,.10),transparent 60%),
- repeating-radial-gradient(circle at 0 0,transparent 0 34px,rgba(169,126,47,.045) 34px 35px),
- linear-gradient(180deg,var(--paper2),var(--paper))}
+ linear-gradient(180deg,color-mix(in srgb,var(--paper2) 87%,transparent),color-mix(in srgb,var(--paper) 90%,transparent)),
+ url("autumn-bg.svg"),
+ radial-gradient(560px 340px at 92% -8%,rgba(232,93,4,.12),transparent 62%),
+ radial-gradient(520px 320px at -10% 4%,rgba(224,138,60,.10),transparent 60%),
+ linear-gradient(180deg,var(--paper2),var(--paper));
+background-size:auto,680px 680px,auto,auto,auto}
 #themeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3000;width:46px;height:46px;
 border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;cursor:pointer;
 box-shadow:var(--shadow);transition:transform .18s}
@@ -64,10 +66,10 @@ html,body{margin:0;height:100%}
 #scroll{overflow-y:auto;flex:1;padding:0 22px 110px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px 12px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:900}
-.logo{width:30px;height:30px;background:var(--shu);color:#fff;border-radius:7px;display:flex;align-items:center;
-justify-content:center;font:700 15px var(--serif);transform:rotate(-3deg);box-shadow:0 6px 14px rgba(194,64,42,.3)}
-.badge{font-size:11.5px;font-weight:800;background:var(--shu);color:#fff;padding:5px 10px;border-radius:6px;
-transform:rotate(-2deg);box-shadow:0 6px 14px rgba(194,64,42,.28)}
+.logo{width:32px;height:32px;background:color-mix(in srgb,var(--shu) 14%,var(--card));border:1.5px solid var(--line);border-radius:10px;display:flex;align-items:center;
+justify-content:center;font-size:17px}
+.badge{font-size:11.5px;font-weight:800;background:var(--shu);color:#fff;padding:5px 11px;border-radius:999px;
+box-shadow:0 6px 14px rgba(232,93,4,.26)}
 .gs{padding:10px 16px 4px}
 .kick{color:var(--shu);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;margin:20px 0 8px}
 h1{font-family:var(--serif);font-weight:800;font-size:48px;line-height:1.05;margin:0 0 14px}
@@ -80,7 +82,7 @@ h1 em{color:var(--shu);font-style:normal}
 .jh{display:flex;justify-content:space-between;align-items:center;margin:24px 0 6px}
 .jh h2{font-family:var(--serif);font-weight:700;font-size:26px;margin:0;padding-left:12px;border-left:5px solid var(--shu);line-height:1.15}
 #play{background:var(--shu);border:0;color:#fff;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;
-gap:6px;padding:9px 15px;border-radius:999px;box-shadow:0 8px 18px rgba(194,64,42,.3)}
+gap:6px;padding:9px 15px;border-radius:999px;box-shadow:0 8px 18px rgba(232,93,4,.28)}
 .hint{font-size:12.5px;color:var(--mut);margin:0 0 12px;line-height:1.5}
 .zone{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 10px;overflow:hidden;
 box-shadow:0 4px 14px rgba(90,64,32,.05)}
@@ -109,7 +111,7 @@ align-items:center;justify-content:center;border:2px solid var(--card);box-shado
 #mapwrap{flex:1;position:relative}#map{position:absolute;inset:0}
 .ctl{position:absolute;z-index:3;font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:800}
 #routebox{left:14px;top:14px;background:var(--ai);color:#fff;padding:9px 14px;border-radius:999px;box-shadow:var(--shadow)}
-html[data-theme=dark] #routebox{color:#16222f}
+html[data-theme=dark] #routebox{color:#2d1c0e}
 #legend{left:14px;bottom:30px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);
 border:1px solid var(--line);padding:10px 13px;border-radius:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
 box-shadow:var(--shadow);color:var(--ink)}
@@ -150,7 +152,7 @@ padding:13px 15px;max-width:270px;box-shadow:var(--shadow)}
  #legend{bottom:auto;top:58px;left:10px;right:52px;font-size:9.5px;gap:8px;padding:8px 10px}
  #routebox{left:10px;top:10px}#drag{display:none}
 }
-</style><!--WASHI-UI--><meta name="theme-color" content="#07142e">
+</style><!--V30-UI--><meta name="theme-color" content="#07142e">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -158,11 +160,11 @@ padding:13px 15px;max-width:270px;box-shadow:var(--shadow)}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('japon2027_theme_v3')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-<!--/WASHI-UI--></head><body>
+<!--/V30-UI--></head><body>
 <div id="app">
 <aside id="side">
  <div id="handle"></div>
- <div class="top"><div class="brand"><div class="logo">東</div>Japón · Nov 2027</div><span class="badge" id="ver"></span></div>
+ <div class="top"><div class="brand"><div class="logo">🗼</div>Japón · Nov 2027</div><span class="badge" id="ver"></span></div>
  <div class="gs" id="gs"><div class="box"><span aria-hidden="true">🔎</span><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Buscar lugar, ciudad o tag…" aria-label="Buscar en el mapa"><button class="x" type="button" aria-label="Borrar búsqueda">×</button></div><div class="res" role="listbox"></div></div>
  <div id="scroll">
   <div class="kick">Noviembre 2027 · fechas por decidir · 6 viajeros</div>
@@ -174,7 +176,7 @@ padding:13px 15px;max-width:270px;box-shadow:var(--shadow)}
   <div class="jh"><h2>Las paradas</h2><button id="play">▶ Play ruta</button></div>
   <p class="hint">Toca una zona pa' abrir sus lugares en el mapa. La ruta es solo indicativa: los días todavía no están decididos.</p>
   <div id="zones"></div>
-  <div class="foot">Ramón · Jon · Jerry · Hiramdie · Cristina · Eli<br>Basado en los datos del mapa v2.4 (mismos checks que el mapa completo). Satélite: Esri World Imagery · Mapa y edificios: OpenFreeMap / © OpenStreetMap contributors · Relieve: Terrarium (Mapzen/AWS Open Data).<br>v3.0: rediseño completo estilo japonés washi; mismos lugares y checks.</div>
+  <div class="foot">Ramón · Jon · Jerry · Hiramdie · Cristina · Eli<br>Basado en los datos del mapa v2.4 (mismos checks que el mapa completo). Satélite: Esri World Imagery · Mapa y edificios: OpenFreeMap / © OpenStreetMap contributors · Relieve: Terrarium (Mapzen/AWS Open Data).<br>v3.0: rediseño completo crema y naranja quemado; mismos lugares y checks.</div>
  </div>
 </aside>
 <div id="mapwrap"><div id="map"></div>
@@ -365,7 +367,7 @@ function flashEl(el){if(!el)return;el.scrollIntoView({behavior:"smooth",block:"c
   if(m){m.getElement().style.display="flex";map.flyTo({center:m.getLngLat(),zoom:16.3,pitch:62,duration:2200,essential:true,padding:{bottom:bottomPad()}});
    map.once("moveend",()=>{updPins();m.getElement().style.display="flex";if(!m.getPopup().isOpen())m.togglePopup()});if(mobile())side.classList.add("min")}});
 })();
-</script><!--WASHI-UI-->
+</script><!--V30-UI-->
 <script>
 (function(){
  const page=location.pathname.split('/').pop()||'index.html';
@@ -406,4 +408,4 @@ function flashEl(el){if(!el)return;el.scrollIntoView({behavior:"smooth",block:"c
  }
 })();
 </script>
-<!--/WASHI-UI--></body></html>
+<!--/V30-UI--></body></html>

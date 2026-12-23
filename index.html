@@ -1,28 +1,30 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Japón Nov 2027 · v3.0 estilo japonés</title>
+<title>Japón Nov 2027 · v3.0</title>
 <meta name="description" content="Mapa interactivo del viaje: 184 lugares, sellos seculares y goshuin, Tokio 3D y noviembre marcado BEST.">
 <meta property="og:title" content="Japón · Nov 2027 · v3.0">
 <meta property="og:description" content="184 lugares, sellos, mapa interactivo y Tokio 3D. Noviembre: clima, otoño y Fuji en BEST.">
-<meta name="theme-color" content="#f6efe0">
+<meta name="theme-color" content="#fff5eb">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('japon2027_theme_v3')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet"><style>
-:root{--paper:#f6efe0;--paper2:#fbf7ec;--card:#fffdf6;--ink:#2c2620;--mut:#7d7060;--line:#e0d2b6;
---shu:#c2402a;--shu-d:#9e3120;--ai:#2f4d6e;--kin:#a97e2f;--matcha:#5d7350;--field:#fffdf6;
---shadow:0 10px 28px rgba(90,64,32,.13);--serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
---sans:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif}
-html[data-theme=dark]{--paper:#201b15;--paper2:#282219;--card:#2c261d;--ink:#f1e8d6;--mut:#b7a88f;--line:#4a3f2e;
---shu:#e07052;--shu-d:#e07052;--ai:#93b4d6;--kin:#d3a856;--matcha:#9db98d;--field:#332b20;
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
+:root{--paper:#fff5eb;--paper2:#fffaf3;--card:#fffdf9;--ink:#4a2e1b;--mut:#8a6f57;--line:#f0dcc4;
+--shu:#e85d04;--shu-d:#c24e02;--ai:#a05c2c;--kin:#e08a3c;--matcha:#5d7350;--field:#fffdf9;
+--shadow:0 10px 28px rgba(90,64,32,.13);--serif:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif}
+html[data-theme=dark]{--paper:#241a12;--paper2:#2d2117;--card:#33261a;--ink:#f7e8d8;--mut:#c4a98d;--line:#4f3a28;
+--shu:#f47a2a;--shu-d:#f47a2a;--ai:#d9a05b;--kin:#f0a24a;--matcha:#9db98d;--field:#3a2b1d;
 --shadow:0 12px 30px rgba(0,0,0,.45)}
 *{box-sizing:border-box;scrollbar-width:thin}::selection{background:var(--shu);color:#fff}
 button,input,select{font:inherit}
 body{font-family:var(--sans);color:var(--ink);
 background:
- radial-gradient(560px 340px at 92% -8%,rgba(194,64,42,.13),transparent 62%),
- radial-gradient(520px 320px at -10% 4%,rgba(47,77,110,.10),transparent 60%),
- repeating-radial-gradient(circle at 0 0,transparent 0 34px,rgba(169,126,47,.045) 34px 35px),
- linear-gradient(180deg,var(--paper2),var(--paper))}
+ linear-gradient(180deg,color-mix(in srgb,var(--paper2) 87%,transparent),color-mix(in srgb,var(--paper) 90%,transparent)),
+ url("autumn-bg.svg"),
+ radial-gradient(560px 340px at 92% -8%,rgba(232,93,4,.12),transparent 62%),
+ radial-gradient(520px 320px at -10% 4%,rgba(224,138,60,.10),transparent 60%),
+ linear-gradient(180deg,var(--paper2),var(--paper));
+background-size:auto,680px 680px,auto,auto,auto}
 #themeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3000;width:46px;height:46px;
 border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;cursor:pointer;
 box-shadow:var(--shadow);transition:transform .18s}
@@ -66,12 +68,10 @@ html{scroll-behavior:smooth}body{margin:0;min-height:100dvh}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .brand{font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:12px}.brand b{color:var(--shu)}
 .ver{background:var(--shu);color:#fff;font-weight:800;padding:6px 11px;border-radius:6px;font-size:12px;
-transform:rotate(-2deg);box-shadow:0 6px 16px rgba(194,64,42,.3);letter-spacing:.04em}
+box-shadow:0 6px 16px rgba(232,93,4,.28);letter-spacing:.04em}
 .hero{padding:46px 0 26px;position:relative}
-.hero::before{content:"日本 · 二〇二七";position:absolute;right:2px;top:34px;writing-mode:vertical-rl;
-font-family:var(--serif);font-size:15px;letter-spacing:.42em;color:color-mix(in srgb,var(--shu) 62%,transparent)}
 .hero::after{content:"";position:absolute;right:56px;top:26px;width:118px;height:118px;border-radius:50%;
-background:radial-gradient(circle,rgba(194,64,42,.20),rgba(194,64,42,.05) 68%,transparent 72%);pointer-events:none}
+background:radial-gradient(circle,rgba(232,93,4,.22),rgba(232,93,4,.06) 68%,transparent 72%);pointer-events:none}
 .kick{color:var(--shu);font-weight:900;letter-spacing:.15em;text-transform:uppercase;font-size:12px}
 h1{font-family:var(--serif);font-weight:800;font-size:clamp(52px,11vw,92px);line-height:1.02;letter-spacing:.01em;margin:14px 0}
 h1 em{color:var(--shu);font-style:normal}
@@ -106,14 +106,28 @@ border-left:5px solid var(--shu);line-height:1.15}
 .chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px}
 .panel p{color:var(--mut);line-height:1.65}.panel b{color:var(--ink)}
 .foot{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.65;text-align:center}
+.heroImg{margin:24px 0 6px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--card)}
+.heroImg img{display:block;width:100%;height:clamp(215px,42vw,365px);object-fit:cover}
+.heroImg figcaption{color:var(--mut);font-size:12px;padding:9px 14px;line-height:1.5}
+.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.city{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(90,64,32,.08);transition:transform .18s,box-shadow .18s}
+.city:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.city img{display:block;width:100%;height:148px;object-fit:cover}
+.city div{padding:12px 14px 14px}.city b{font-size:18px}
+.city span{display:block;color:var(--shu);font-weight:800;font-size:12.5px;margin-top:3px}
+.city small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.45}
+.credits{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:14px 16px;color:var(--mut);font-size:11.5px;line-height:1.65}
+.credits b{color:var(--ink);font-size:12.5px}.credits a{color:var(--shu)}
+@media(max-width:800px){.cities{grid-template-columns:repeat(2,1fr)}.city img{height:118px}.credits{grid-column:span 2}}
 @media(max-width:800px){.cta{grid-template-columns:1fr}.cta a{min-height:0}.stats,.nov{grid-template-columns:repeat(2,1fr)}
 .hero{padding-top:32px}.hero::after{right:34px;width:88px;height:88px}}
 </style></head>
 <body><main class="wrap">
-<div class="top"><div class="brand">🇯🇵 Japón <b>Nov 2027</b></div><span class="ver">v3.0 · 日本</span></div>
+<div class="top"><div class="brand">🇯🇵 Japón <b>Nov 2027</b></div><span class="ver">v3.0</span></div>
 <section class="hero"><div class="kick">Ramón · Jon · Jerry · Hiramdie · Cristina · Eli</div>
 <h1>¡Pa' <em>Japón!</em></h1>
 <p class="lede"><b>184 lugares</b> numerados + 47 sub-lugares, sellos seculares y goshuin, mapa interactivo y Tokio en 3D. Los números viejos no cambiaron.</p>
+<figure class="heroImg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Mount_Fuji_from_Mount_Ogochi_2000-10-22.jpg/960px-Mount_Fuji_from_Mount_Ogochi_2000-10-22.jpg" alt="El monte Fuji nevado visto desde el monte Ogochi" fetchpriority="high"><figcaption>El monte Fuji, el que en noviembre se ve en BEST. Foto: Alpsdake, CC0, vía Wikimedia Commons.</figcaption></figure>
 <div class="count" aria-label="Countdown a noviembre 2027"><div><b id="cd">—</b><span>días</span></div><div><b id="ch">—</b><span>horas</span></div><div><b id="cm">—</b><span>minutos</span></div><div><b>Nov</b><span>2027</span></div></div>
 </section>
 <nav class="cta">
@@ -126,6 +140,8 @@ border-left:5px solid var(--shu);line-height:1.15}
 <div class="stat"><b>🚉 58</b><span>sellos seculares</span></div><div class="stat"><b>⛩️ 28</b><span>goshuin</span></div>
 </section>
 <section class="panel"><b id="progTxt">Tu progreso se guarda en este teléfono.</b><div class="bar"><i id="progBar"></i></div></section>
+<h2>Las ciudades</h2>
+<section class="cities"><a class="city" href="mapa.html#lugares"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Shibuya_Crossing%2C_Aerial.jpg/960px-Shibuya_Crossing%2C_Aerial.jpg" alt="Vista aérea del cruce peatonal de Shibuya en Tokio" loading="lazy" decoding="async"><div><b>Tokio</b><span>76 lugares</span><small>Cruce de Shibuya</small></div></a><a class="city" href="mapa.html#lugares"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Osaka_Castle_02bs3200.jpg/960px-Osaka_Castle_02bs3200.jpg" alt="El castillo de Osaka rodeado de árboles" loading="lazy" decoding="async"><div><b>Osaka</b><span>27 lugares</span><small>Castillo de Osaka</small></div></a><a class="city" href="mapa.html#lugares"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/20181110_Fushimi_Inari_Torii_12.jpg/960px-20181110_Fushimi_Inari_Torii_12.jpg" alt="Torii rojos del santuario Fushimi Inari en Kioto" loading="lazy" decoding="async"><div><b>Kioto</b><span>25 lugares</span><small>Fushimi Inari</small></div></a><a class="city" href="mapa.html#lugares"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Nagoya_Castle_01.jpg/960px-Nagoya_Castle_01.jpg" alt="El castillo de Nagoya con sus shachihoko dorados" loading="lazy" decoding="async"><div><b>Nagoya</b><span>21 lugares</span><small>Castillo de Nagoya</small></div></a><a class="city" href="mapa.html#lugares"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Yokohama-Japon121.jpg/960px-Yokohama-Japon121.jpg" alt="Minato Mirai 21 de noche en Yokohama" loading="lazy" decoding="async"><div><b>Yokohama</b><span>18 lugares</span><small>Minato Mirai 21</small></div></a><a class="city" href="mapa.html#lugares"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/211028_Sendai_Station_Sendai_Miyagi_pref_Japan02s5.jpg/960px-211028_Sendai_Station_Sendai_Miyagi_pref_Japan02s5.jpg" alt="La estación de Sendai" loading="lazy" decoding="async"><div><b>Sendai</b><span>11 lugares</span><small>Estación de Sendai</small></div></a><a class="city" href="mapa.html#lugares"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Nikko_toshogu_shrine.jpg/960px-Nikko_toshogu_shrine.jpg" alt="Torii y puerta Yōmeimon del santuario Tōshōgū en Nikkō" loading="lazy" decoding="async"><div><b>Nikkō</b><span>6 lugares</span><small>Santuario Tōshōgū</small></div></a><div class="credits"><b>Créditos de fotos</b> (Wikimedia Commons): Shibuya — David Kernan, CC BY · Castillo de Osaka y estación de Sendai — 663highland, CC BY-SA · Fushimi Inari — Balon Greyjoy, CC0 · Castillo de Nagoya — Gnsin, CC BY-SA 3.0 · Minato Mirai — Diego Delso, CC BY-SA · Tōshōgū — Koichi Sato, CC BY-SA.</div></section>
 <h2>Noviembre 2027</h2>
 <section class="nov">
 <div><span>Clima</span><b class="best">BEST</b></div><div><span>Colores de otoño</span><b class="best">BEST</b></div>
@@ -136,7 +152,7 @@ border-left:5px solid var(--shu);line-height:1.15}
 <h2>Lo nuevo</h2>
 <div class="chips"><span>#171 Kawakami Gensai</span><span>#172 Hands Shinjuku</span><span>#173 Liquor Off</span><span>#174 Shot Bar Zoetrope</span><span>#175 3grapes</span><span>#176 Katashimo Winery</span><span>#177 Chinya</span><span>#178 Steak Misono</span><span>#179 Mishima-tei</span><span>#180 Sukiyaki Iroha</span><span>#181 Hariju</span><span>#182 Samurai Honor (Osaka)</span><span>#183 Armadura en Domyōji</span><span>#184 Samurai Ninja Museum Asakusa</span></div>
 <section class="panel" style="margin-top:14px"><p><b>Sellos en todos los lugares:</b> 🚉 S secular · ⛩️ G goshuin · S+G ambos · ? por confirmar · 🚫 sin sello, con dónde se consigue, precio y filtro por tipo de sello en el mapa.</p>
-<p><b>Nuevo en v3.0:</b> rediseño completo estilo japonés washi, más recogido y fácil de leer de día; mismos 184 lugares, números y checks de siempre.</p>
+<p><b>Nuevo en v3.0:</b> rediseño completo crema y naranja quemado con fondo otoñal de hojas y árboles, fotos de las ciudades en la página principal, más recogido y fácil de leer de día; mismos 184 lugares, números y checks de siempre.</p>
 <p><b>Correcciones:</b> Cafe Mai:lish (#158), incienso de Sengakuji ¥500 (#162), sello físico en Inamuragasaki para Kamakurakōkōmae (#164), sellos de Takayama Ukon (#170) y goshuin de Ikegami Honmon-ji (#171).</p></section>
 <p class="foot">Añade esta página a la pantalla de inicio y se abre como app. Los checks se guardan en el navegador de cada teléfono y siguen igualitos.</p>
 </main>
@@ -150,7 +166,7 @@ border-left:5px solid var(--shu);line-height:1.15}
   progBar.style.width=Math.min(100,done/226*100)+'%';}catch(e){}
 })();
 </script>
-<!--WASHI-UI--><script>
+<!--V30-UI--><script>
 (function(){
  const nav=document.createElement('nav');nav.id='bottomNav';nav.setAttribute('aria-label','Navegación principal');
  nav.innerHTML='<a class="on" href="index.html"><span>⌂</span>Inicio</a><a href="mapa.html"><span>🗾</span>Mapa</a><a href="mapa.html#lugares"><span>📍</span>Lugares</a><a href="mapa.html#sellos"><span>🚉</span>Sellos</a>';
@@ -161,5 +177,5 @@ border-left:5px solid var(--shu);line-height:1.15}
  document.body.appendChild(btn);
  if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
-</script><!--/WASHI-UI-->
+</script><!--/V30-UI-->
 </body></html>

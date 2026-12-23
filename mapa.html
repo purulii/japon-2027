@@ -4,22 +4,24 @@
 <title>Mapa Japón – Nov 2027 (v3.0)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet"><style>
-:root{--paper:#f6efe0;--paper2:#fbf7ec;--card:#fffdf6;--ink:#2c2620;--mut:#7d7060;--line:#e0d2b6;
---shu:#c2402a;--shu-d:#9e3120;--ai:#2f4d6e;--kin:#a97e2f;--matcha:#5d7350;--field:#fffdf6;
---shadow:0 10px 28px rgba(90,64,32,.13);--serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
---sans:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif}
-html[data-theme=dark]{--paper:#201b15;--paper2:#282219;--card:#2c261d;--ink:#f1e8d6;--mut:#b7a88f;--line:#4a3f2e;
---shu:#e07052;--shu-d:#e07052;--ai:#93b4d6;--kin:#d3a856;--matcha:#9db98d;--field:#332b20;
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
+:root{--paper:#fff5eb;--paper2:#fffaf3;--card:#fffdf9;--ink:#4a2e1b;--mut:#8a6f57;--line:#f0dcc4;
+--shu:#e85d04;--shu-d:#c24e02;--ai:#a05c2c;--kin:#e08a3c;--matcha:#5d7350;--field:#fffdf9;
+--shadow:0 10px 28px rgba(90,64,32,.13);--serif:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif}
+html[data-theme=dark]{--paper:#241a12;--paper2:#2d2117;--card:#33261a;--ink:#f7e8d8;--mut:#c4a98d;--line:#4f3a28;
+--shu:#f47a2a;--shu-d:#f47a2a;--ai:#d9a05b;--kin:#f0a24a;--matcha:#9db98d;--field:#3a2b1d;
 --shadow:0 12px 30px rgba(0,0,0,.45)}
 *{box-sizing:border-box;scrollbar-width:thin}::selection{background:var(--shu);color:#fff}
 button,input,select{font:inherit}
 body{font-family:var(--sans);color:var(--ink);
 background:
- radial-gradient(560px 340px at 92% -8%,rgba(194,64,42,.13),transparent 62%),
- radial-gradient(520px 320px at -10% 4%,rgba(47,77,110,.10),transparent 60%),
- repeating-radial-gradient(circle at 0 0,transparent 0 34px,rgba(169,126,47,.045) 34px 35px),
- linear-gradient(180deg,var(--paper2),var(--paper))}
+ linear-gradient(180deg,color-mix(in srgb,var(--paper2) 87%,transparent),color-mix(in srgb,var(--paper) 90%,transparent)),
+ url("autumn-bg.svg"),
+ radial-gradient(560px 340px at 92% -8%,rgba(232,93,4,.12),transparent 62%),
+ radial-gradient(520px 320px at -10% 4%,rgba(224,138,60,.10),transparent 60%),
+ linear-gradient(180deg,var(--paper2),var(--paper));
+background-size:auto,680px 680px,auto,auto,auto}
 #themeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3000;width:46px;height:46px;
 border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;cursor:pointer;
 box-shadow:var(--shadow);transition:transform .18s}
@@ -67,7 +69,7 @@ header{padding:18px 18px 10px;position:relative}
 header h1{margin:0;font-family:var(--serif);font-weight:800;font-size:26px;line-height:1.12;padding-right:86px}
 header .sub{font-size:12.5px;color:var(--mut);margin-top:5px;letter-spacing:.02em}
 .ver{position:absolute;right:16px;top:16px;background:var(--shu);color:#fff;font-weight:800;font-size:12px;
-padding:5px 10px;border-radius:6px;transform:rotate(-2deg);box-shadow:0 6px 16px rgba(194,64,42,.3)}
+padding:5px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(232,93,4,.28)}
 .prog{margin-top:12px;font-size:13px;font-weight:700}
 .bar{height:8px;background:color-mix(in srgb,var(--line) 65%,transparent);border-radius:99px;margin-top:5px;overflow:hidden}
 .bar>div{height:100%;background:linear-gradient(90deg,var(--kin),var(--shu));width:0;transition:width .4s;border-radius:99px}
@@ -76,7 +78,7 @@ padding:5px 10px;border-radius:6px;transform:rotate(-2deg);box-shadow:0 6px 16px
 #tabs::-webkit-scrollbar{display:none}
 #tabs button{flex:none;border:1px solid transparent;background:none;padding:7px 12px;font-size:13px;cursor:pointer;
 color:var(--mut);border-radius:999px;font-weight:700}
-#tabs button.on{color:#fff;background:var(--shu);box-shadow:0 6px 14px rgba(194,64,42,.28)}
+#tabs button.on{color:#fff;background:var(--shu);box-shadow:0 6px 14px rgba(232,93,4,.26)}
 .panel{display:none;flex:1;overflow-y:auto;flex-direction:column}.panel.on{display:flex}
 #filters{position:sticky;top:0;z-index:20;padding:12px 14px;background:color-mix(in srgb,var(--paper2) 94%,transparent);
 backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -149,7 +151,7 @@ border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5);white-space:nowrap}.
  header{cursor:pointer;padding:15px 16px 9px}header h1{font-size:22px}
  #list{padding-bottom:130px}
 }
-</style><!--WASHI-UI--><meta name="theme-color" content="#07142e">
+</style><!--V30-UI--><meta name="theme-color" content="#07142e">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -157,7 +159,7 @@ border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5);white-space:nowrap}.
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('japon2027_theme_v3')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-<!--/WASHI-UI--></head><body>
+<!--/V30-UI--></head><body>
 <div id="app">
 <aside id="side">
  <header id="hdr"><span class="ver" id="ver"></span><button id="toggle">Lista ▾</button>
@@ -272,7 +274,7 @@ document.getElementById("proh").innerHTML=`<p><b>Ojo:</b> llevar algo prohibido 
 document.getElementById("fra").innerHTML=`<p class="src">Rōmaji = cómo se pronuncia. Sumimasen sirve pa' casi todo.</p>`+
  D.frases.map(([es,ro,ja])=>`<div class="ph"><span>${esc(es)}</span><span class="ro">${esc(ro)}</span><span class="ja" lang="ja">${esc(ja)}</span></div>`).join("");
 document.getElementById("eti").innerHTML=D.etiqueta.map(([t,r])=>`<div class="rule"><b>${esc(t)}.</b> ${esc(r)}</div>`).join("");
-function renderPend(){document.getElementById("pendl").innerHTML=`<div class="rule" style="background:#fff5f6;padding:8px;border-radius:6px"><b>Nuevo en v3.0:</b> rediseño completo estilo japonés washi, más recogido y fácil de leer de día; mismos 184 lugares, números y checks. <b>Nuevo en v2.9:</b> ⚔️ tres experiencias samurái pedidas por Jon (#182 Samurai Honor cerca del Castillo de Osaka, #183 armadura en Domyōji/Fujiidera y #184 Samurai Ninja Museum Asakusa, clase de espada y tour de 2 horas); los precios de las experiencias samurái son referencias actuales, no cotizaciones para noviembre 2027. Total: 184 lugares, los números viejos no cambiaron. <b>Nuevo en v2.4:</b> 🎌 ruta Steins;Gate en Akihabara (#157–159: Radio Kaikan, Cafe Mai:lish y los lockers del Dai-5 Dempa Building), Evangelion Store en Ikebukuro (#160), kiln THE BEER HOUSE en Shibuya (#161, la cerveza gigante), las tumbas de los 47 ronin en Sengakuji (#162), Takaragawa Onsen en Minakami (#163, tattoo-friendly con yuami-gi), Kamakura (#164–169: estación de Slam Dunk, Yoridokoro, Kōtoku-in, Hase-dera, Tsurugaoka Hachimangu y Komachi-dōri) y la estatua de Takayama Ukon en Takatsuki (#170). Además, cada lugar nuevo lleva su ícono de sello del stamp book: 🚉 secular (eki stamp), ⛩️ religioso (goshuin) o 🚫 sin sello. <b>v2.3:</b> ⚽ ir a un juego del Cerezo Osaka (#156, YANMAR HANASAKA STADIUM; calendario por confirmar). <b>v2.2:</b> ruta Digimon en Odaiba (Fuji TV, Big Sight, Seaside Park y el muelle, con lo que pasa en cada sitio), Uzumasa Eigamura en Kioto (Evangelion, ninjas, samuráis), Nikkō como posible con 5 onsen privados pa' escoger, y las comidas que solo hay en Osaka (551 Hōrai, PABLO, Karl). Lo nuevo va del #143 al #156: los números viejos no cambiaron. <b>v2.1:</b> buscador arriba. <b>v2.0:</b> barcos militares (Mikasa en Yokosuka, Sōya en Odaiba, submarino Akishio en Kure), Engyō-ji de The Last Samurai (Himeji), gachapon gigante (Ikebukuro = el más grande del mundo; #C-pla = el más grande de Shinjuku), Pokémon Cafés con reserva, faroles de Kioto de noche, Samurai Ninja Museum, anillos de monedas, katanas (museos y tiendas) y cómo traer una espada (tab "No traer"). Busquen la etiqueta NUEVO. Los checks que ya tenían siguen igualitos.</div>`+`<p class="src">${Object.keys(pdone).length} / ${D.pend.length} hechos</p>`+
+function renderPend(){document.getElementById("pendl").innerHTML=`<div class="rule" style="background:#fff5f6;padding:8px;border-radius:6px"><b>Nuevo en v3.0:</b> rediseño completo crema y naranja quemado, más recogido y fácil de leer de día; mismos 184 lugares, números y checks. <b>Nuevo en v2.9:</b> ⚔️ tres experiencias samurái pedidas por Jon (#182 Samurai Honor cerca del Castillo de Osaka, #183 armadura en Domyōji/Fujiidera y #184 Samurai Ninja Museum Asakusa, clase de espada y tour de 2 horas); los precios de las experiencias samurái son referencias actuales, no cotizaciones para noviembre 2027. Total: 184 lugares, los números viejos no cambiaron. <b>Nuevo en v2.4:</b> 🎌 ruta Steins;Gate en Akihabara (#157–159: Radio Kaikan, Cafe Mai:lish y los lockers del Dai-5 Dempa Building), Evangelion Store en Ikebukuro (#160), kiln THE BEER HOUSE en Shibuya (#161, la cerveza gigante), las tumbas de los 47 ronin en Sengakuji (#162), Takaragawa Onsen en Minakami (#163, tattoo-friendly con yuami-gi), Kamakura (#164–169: estación de Slam Dunk, Yoridokoro, Kōtoku-in, Hase-dera, Tsurugaoka Hachimangu y Komachi-dōri) y la estatua de Takayama Ukon en Takatsuki (#170). Además, cada lugar nuevo lleva su ícono de sello del stamp book: 🚉 secular (eki stamp), ⛩️ religioso (goshuin) o 🚫 sin sello. <b>v2.3:</b> ⚽ ir a un juego del Cerezo Osaka (#156, YANMAR HANASAKA STADIUM; calendario por confirmar). <b>v2.2:</b> ruta Digimon en Odaiba (Fuji TV, Big Sight, Seaside Park y el muelle, con lo que pasa en cada sitio), Uzumasa Eigamura en Kioto (Evangelion, ninjas, samuráis), Nikkō como posible con 5 onsen privados pa' escoger, y las comidas que solo hay en Osaka (551 Hōrai, PABLO, Karl). Lo nuevo va del #143 al #156: los números viejos no cambiaron. <b>v2.1:</b> buscador arriba. <b>v2.0:</b> barcos militares (Mikasa en Yokosuka, Sōya en Odaiba, submarino Akishio en Kure), Engyō-ji de The Last Samurai (Himeji), gachapon gigante (Ikebukuro = el más grande del mundo; #C-pla = el más grande de Shinjuku), Pokémon Cafés con reserva, faroles de Kioto de noche, Samurai Ninja Museum, anillos de monedas, katanas (museos y tiendas) y cómo traer una espada (tab "No traer"). Busquen la etiqueta NUEVO. Los checks que ya tenían siguen igualitos.</div>`+`<p class="src">${Object.keys(pdone).length} / ${D.pend.length} hechos</p>`+
  D.pend.map((t,k)=>`<label class="pend"><input type="checkbox" ${pdone[k]?"checked":""} onchange="setPend(${k},this.checked)"><span>${esc(t)}</span></label>`).join("")}
 window.setPend=(k,v)=>{if(v)pdone[k]=1;else delete pdone[k];save();renderPend()};renderPend();
 // ---- tabs
@@ -394,7 +396,7 @@ function flashEl(el){if(!el)return;el.scrollIntoView({behavior:"smooth",block:"c
   if(innerWidth<=800){if(m)mini();else side.classList.remove("min")}
   setTimeout(()=>flashEl(el),m?120:30)});
 })();
-</script><!--WASHI-UI-->
+</script><!--V30-UI-->
 <script>
 (function(){
  const page=location.pathname.split('/').pop()||'index.html';
@@ -435,4 +437,4 @@ function flashEl(el){if(!el)return;el.scrollIntoView({behavior:"smooth",block:"c
  }
 })();
 </script>
-<!--/WASHI-UI--></body></html>
+<!--/V30-UI--></body></html>
