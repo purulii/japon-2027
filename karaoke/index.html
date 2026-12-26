@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stay With Me — Karaoke japonés</title>
+<style>
+  :root{--bg:#14101f;--card:#201a33;--ink:#fff7ea;--muted:#cbbfe8;--accent:#ff7a59;--accent2:#ffd166;--line:#3a2f5c}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#2b1f4d 0%,var(--bg) 60%);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  header{padding:20px 16px 4px;text-align:center}
+  h1{margin:0;font-size:26px;letter-spacing:.5px}
+  .sub{color:var(--muted);margin-top:4px;font-size:15px}
+  .controls{position:sticky;top:0;z-index:5;background:rgba(20,16,31,.92);backdrop-filter:blur(8px);
+            padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  #playBtn{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;max-width:520px;margin:0 auto;
+           border:0;border-radius:999px;padding:20px;font-size:26px;font-weight:800;cursor:pointer;color:#2a1408;
+           background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 10px 30px rgba(255,122,89,.35)}
+  #playBtn:active{transform:scale(.98)}
+  #playBtn:disabled{opacity:.55}
+  .row{display:flex;align-items:center;gap:10px;max-width:520px;margin:12px auto 0}
+  #bar{flex:1;height:8px;border-radius:99px;background:#352a55;overflow:hidden;cursor:pointer}
+  #fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+  #time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;min-width:92px;text-align:right}
+  .mini{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+  .mini button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+               padding:8px 14px;font-size:14px;cursor:pointer}
+  #status{text-align:center;color:var(--muted);font-size:14px;margin-top:8px;min-height:18px}
+  /* Reproductor oficial: pequeño, no es el foco. El único botón que importa es PLAY. */
+  #playerWrap{width:168px;height:95px;margin:12px auto 0;border-radius:12px;overflow:hidden;opacity:.9}
+  #playerWrap iframe{width:100%;height:100%;border:0;display:block}
+  main{max-width:640px;margin:0 auto;padding:18px 14px 45vh}
+  .line{padding:14px 16px;margin:6px 0;border-radius:16px;cursor:pointer;border:1px solid transparent;
+        transition:background .25s,border-color .25s,transform .25s;scroll-margin-top:240px}
+  .line .jp{font-size:30px;line-height:1.35;font-weight:700}
+  .line .romaji{font-size:19px;line-height:1.4;color:var(--muted);margin-top:3px}
+  .line.active{background:var(--card);border-color:var(--accent);transform:scale(1.02)}
+  .line.active .jp{color:var(--accent2)}
+  .line.active .romaji{color:var(--ink)}
+  .line.done{opacity:.45}
+  footer{max-width:640px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>真夜中のドア〜stay with me</h1>
+  <div class="sub">松原みき · Miki Matsubara — karaoke para cantar encima 🎤</div>
+</header>
+
+<div class="controls">
+  <button id="playBtn" disabled>▶&nbsp; PLAY</button>
+  <div class="row"><div id="bar"><div id="fill"></div></div><div id="time">0:00 / 0:00</div></div>
+  <div class="mini">
+    <button id="restartBtn">↺ Desde el principio</button>
+    <button id="syncMinus">Letra −0.5s</button>
+    <button id="syncPlus">Letra +0.5s</button>
+  </div>
+  <div id="status">Cargando ritmo y letra…</div>
+  <div id="playerWrap"><div id="player"></div></div>
+</div>
+
+<main id="lyrics"></main>
+
+<footer>
+  Ritmo: video karaoke oficial de Pony Canyon en YouTube.
+  Letra sincronizada vía <a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a>.
+  Toca cualquier línea para saltar ahí y repetirla.
+</footer>
+
+<script src="https://unpkg.com/wanakana@5.3.1/wanakana.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var VIDEO_ID = "bcpzp6fkGm8"; // 松原みき 真夜中のドア〜stay with me (2023 mix KARAOKE) Official Video, Pony Canyon
+  var player = null, playerReady = false, playing = false;
+  var lines = [];        // {t: segundos, romaji, jp, el}
+  var activeIdx = -1, syncOffset = 0, rafId = null;
+
+  var playBtn = document.getElementById("playBtn");
+  var statusEl = document.getElementById("status");
+  var lyricsEl = document.getElementById("lyrics");
+  var fillEl = document.getElementById("fill");
+  var timeEl = document.getElementById("time");
+
+  function fmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+  function setStatus(t){ statusEl.textContent = t; }
+
+  /* ---------- Letra sincronizada (LRCLIB, romaji) + kana ---------- */
+  function parseLrc(lrc){
+    var out = [];
+    lrc.split("\n").forEach(function(raw){
+      var m = raw.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);
+      if(!m) return;
+      var text = m[3].trim();
+      if(!text) return;
+      out.push({ t: parseInt(m[1],10)*60 + parseFloat(m[2]), romaji: text });
+    });
+    return out.sort(function(a,b){ return a.t-b.t; });
+  }
+  function toKana(romaji){
+    try{
+      if(window.wanakana){
+        // Solo convertir palabras que parecen japonés en romaji; dejar el inglés tal cual.
+        return romaji.split(/(\s+)/).map(function(w){
+          if(/^(stay|with|me|to|you|yes|my|love|you,|door)$/i.test(w)) return w;
+          return wanakana.toKana(w.toLowerCase());
+        }).join("");
+      }
+    }catch(e){}
+    return romaji;
+  }
+  function renderLyrics(){
+    lyricsEl.innerHTML = "";
+    lines.forEach(function(ln, i){
+      var div = document.createElement("div");
+      div.className = "line";
+      var jp = document.createElement("div"); jp.className = "jp"; jp.textContent = ln.jp;
+      var rm = document.createElement("div"); rm.className = "romaji"; rm.textContent = ln.romaji;
+      div.appendChild(jp); div.appendChild(rm);
+      div.addEventListener("click", function(){
+        if(playerReady){ player.seekTo(Math.max(0, ln.t - syncOffset), true); player.playVideo(); }
+      });
+      ln.el = div;
+      lyricsEl.appendChild(div);
+    });
+  }
+  function loadLyrics(){
+    var url = "https://lrclib.net/api/get?artist_name=" + encodeURIComponent("Miki Matsubara") +
+              "&track_name=" + encodeURIComponent("Mayonaka no Door / Stay With Me") +
+              "&album_name=" + encodeURIComponent("Pocket Park") + "&duration=312";
+    return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){
+        lines = parseLrc(d.syncedLyrics || "");
+        lines.forEach(function(ln){ ln.jp = toKana(ln.romaji); });
+        renderLyrics();
+      });
+  }
+
+  /* ---------- YouTube IFrame API: un solo botón manda ---------- */
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player("player", {
+      videoId: VIDEO_ID,
+      playerVars: { playsinline: 1, controls: 0, rel: 0, modestbranding: 1 },
+      events: {
+        onReady: function(){
+          playerReady = true;
+          playBtn.disabled = false;
+          setStatus("Dale PLAY y canta encima 🎶");
+          updateClock();
+        },
+        onStateChange: function(e){
+          playing = (e.data === YT.PlayerState.PLAYING);
+          playBtn.innerHTML = playing ? "⏸&nbsp; PAUSA" : "▶&nbsp; PLAY";
+          if(playing){ setStatus("Cantando… sigue la línea amarilla"); startLoop(); }
+          else if(e.data === YT.PlayerState.ENDED){ setStatus("Terminó. Dale PLAY otra vez 🔁"); }
+          else { setStatus("Pausa. Dale PLAY para seguir"); }
+          updateClock();
+        },
+        onError: function(){ setStatus("El ritmo no cargó. Revisa tu internet y recarga la página."); }
+      }
+    });
+  };
+  var tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+
+  playBtn.addEventListener("click", function(){
+    if(!playerReady) return;
+    if(playing) player.pauseVideo(); else player.playVideo();
+  });
+  document.getElementById("restartBtn").addEventListener("click", function(){
+    if(playerReady){ player.seekTo(0, true); player.playVideo(); }
+  });
+  document.getElementById("syncMinus").addEventListener("click", function(){ syncOffset -= 0.5; setStatus("Sincronía de letra: " + syncOffset.toFixed(1) + "s"); });
+  document.getElementById("syncPlus").addEventListener("click", function(){ syncOffset += 0.5; setStatus("Sincronía de letra: " + syncOffset.toFixed(1) + "s"); });
+  document.getElementById("bar").addEventListener("click", function(e){
+    if(!playerReady) return;
+    var r = e.currentTarget.getBoundingClientRect();
+    var frac = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    player.seekTo(frac * (player.getDuration() || 312), true);
+  });
+
+  function updateClock(){
+    if(!playerReady) return;
+    var cur = player.getCurrentTime() || 0, dur = player.getDuration() || 312;
+    fillEl.style.width = (dur ? (cur/dur*100) : 0) + "%";
+    timeEl.textContent = fmt(cur) + " / " + fmt(dur);
+    var t = cur + syncOffset, idx = -1;
+    for(var i=0;i<lines.length;i++){ if(lines[i].t <= t) idx = i; else break; }
+    if(idx !== activeIdx){
+      lines.forEach(function(ln,i){
+        ln.el.classList.toggle("active", i === idx);
+        ln.el.classList.toggle("done", i < idx);
+      });
+      activeIdx = idx;
+      if(idx >= 0 && playing) lines[idx].el.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+  function startLoop(){
+    if(rafId) return;
+    (function tick(){
+      updateClock();
+      rafId = playing ? requestAnimationFrame(tick) : null;
+    })();
+  }
+
+  loadLyrics().catch(function(){
+    setStatus("No pude cargar la letra. Recarga la página.");
+  });
+})();
+</script>
+</body>
+</html>
