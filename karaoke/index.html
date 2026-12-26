@@ -27,6 +27,12 @@
   .mini button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;
                padding:8px 14px;font-size:14px;cursor:pointer}
   #status{text-align:center;color:var(--muted);font-size:14px;margin-top:8px;min-height:18px}
+  .modes{display:flex;gap:8px;max-width:520px;margin:0 auto 12px}
+  .modes button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;
+                padding:12px 8px;font-size:16px;font-weight:800;cursor:pointer;line-height:1.25}
+  .modes button small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
+  .modes button.on{border-color:#ffd60a;background:rgba(255,214,10,.16);color:#ffd60a}
+  .modes button.on small{color:#ffe98a}
   /* Reproductor oficial: pequeño, no es el foco. El único botón que importa es PLAY. */
   #playerWrap{width:168px;height:95px;margin:12px auto 0;border-radius:12px;overflow:hidden;opacity:.9}
   #playerWrap iframe{width:100%;height:100%;border:0;display:block}
@@ -42,16 +48,28 @@
   .line.active{background:linear-gradient(90deg,rgba(255,214,10,.28) var(--p,0%),rgba(255,214,10,.05) var(--p,0%));
                border-color:#ffd60a;transform:scale(1.03);
                box-shadow:0 0 0 3px rgba(255,214,10,.55),0 12px 34px rgba(255,214,10,.35)}
-  .line.active::before{content:"🎤 CANTA ESTA";display:inline-block;position:relative;z-index:1;
+  .line.active::before{content:"🎤 CANTA ESTA FRASE · SIGUE EL AMARILLO";display:inline-block;position:relative;z-index:1;
                background:#ffd60a;color:#1a1400;font-size:12px;font-weight:900;letter-spacing:1.5px;
                padding:3px 10px;border-radius:999px;margin-bottom:6px}
   .line.active::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:var(--p,0%);
                background:#ffd60a;border-radius:0 99px 99px 0}
-  .line.active .jp{background:linear-gradient(90deg,#ffd60a var(--p,0%),#fff7ea var(--p,0%));
-               -webkit-background-clip:text;background-clip:text;color:transparent}
-  .line.active .romaji{font-weight:700;
-               background:linear-gradient(90deg,#ffd60a var(--p,0%),#cbbfe8 var(--p,0%));
-               -webkit-background-clip:text;background-clip:text;color:transparent}
+  /* Por FRASE: cada frase es una cajita separada. La frase actual se pone
+     amarilla y el amarillo la barre corrida; las ya cantadas quedan
+     amarillas suaves y las que faltan blancas/apagadas. */
+  .phrase{display:inline-block;margin:2px 3px;padding:1px 8px;border-radius:10px;cursor:pointer;
+          border:1.5px dashed rgba(255,255,255,.18);transition:background .15s,color .15s,border-color .15s}
+  .line.active .phrase{border-color:rgba(255,214,10,.45)}
+  .phrase.sung{background:rgba(255,214,10,.22);color:#ffd60a;border-color:rgba(255,214,10,.5)}
+  .romaji .phrase.sung{color:#ffd60a}
+  .phrase.now{border:2px solid #ffd60a;color:#fff7ea;font-weight:900;
+          background:linear-gradient(90deg,#ffd60a var(--pp,0%),rgba(255,214,10,.12) var(--pp,0%));
+          box-shadow:0 0 0 2px rgba(255,214,10,.35)}
+  .jp .phrase.now{color:#1a1400}
+  .jp .phrase.now .filltxt{background:linear-gradient(90deg,#1a1400 var(--pp,0%),#fff7ea var(--pp,0%));
+          -webkit-background-clip:text;background-clip:text;color:transparent}
+  .romaji .phrase.now{color:#1a1400}
+  .romaji .phrase.now .filltxt{background:linear-gradient(90deg,#1a1400 var(--pp,0%),#cbbfe8 var(--pp,0%));
+          -webkit-background-clip:text;background-clip:text;color:transparent}
   .line.next{opacity:.75;border-color:rgba(255,214,10,.35)}
   .line.done{opacity:.4}
   footer{max-width:640px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13px;text-align:center}
@@ -65,6 +83,10 @@
 </header>
 
 <div class="controls">
+  <div class="modes" role="tablist" aria-label="Modo">
+    <button id="modeKaraoke" class="on">🎤 Karaoke<small>sin voz · canta tú</small></button>
+    <button id="modeFull">🎵 Canción completa<small>con voz · practica la melodía</small></button>
+  </div>
   <button id="playBtn" disabled>▶&nbsp; PLAY</button>
   <div class="row"><div id="bar"><div id="fill"></div></div><div id="time">0:00 / 0:00</div></div>
   <div class="mini">
@@ -79,7 +101,7 @@
 <main id="lyrics"></main>
 
 <footer>
-  Ritmo: video karaoke oficial de Pony Canyon en YouTube.
+  Videos oficiales de Pony Canyon en YouTube: karaoke sin voz y lyric video con voz.
   Letra sincronizada vía <a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a>.
   Toca cualquier línea para saltar ahí y repetirla.
 </footer>
@@ -88,7 +110,11 @@
 <script>
 (function(){
   "use strict";
-  var VIDEO_ID = "bcpzp6fkGm8"; // 松原みき 真夜中のドア〜stay with me (2023 mix KARAOKE) Official Video, Pony Canyon
+  var VIDEOS = {
+    karaoke: "bcpzp6fkGm8", // 2023 mix KARAOKE Official Video, Pony Canyon (sin voz)
+    full: "nuU2YHtxMik"     // Official Lyric Video, Pony Canyon (canción completa con voz)
+  };
+  var mode = "karaoke";
   var player = null, playerReady = false, playing = false;
   var lines = [];        // {t: segundos, romaji, jp, el}
   var activeIdx = -1, syncOffset = 0, rafId = null;
@@ -126,13 +152,61 @@
     }catch(e){}
     return romaji;
   }
+  /* Divide la línea en FRASES: corta en comas y agrupa palabras cortas,
+     para cantar frase por frase siguiendo el amarillo. */
+  function splitPhrases(romaji){
+    var parts = romaji.replace(/,\s+/g, ",|").split("|");
+    var phrases = [];
+    parts.forEach(function(part){
+      var words = part.trim().split(/\s+/).filter(Boolean);
+      var cur = [];
+      words.forEach(function(w){
+        cur.push(w);
+        var len = cur.join(" ").length;
+        if(len >= 11 || /[,]$/.test(w)){ phrases.push(cur.join(" ")); cur = []; }
+      });
+      if(cur.length){
+        if(phrases.length && cur.join(" ").length < 6) phrases[phrases.length-1] += " " + cur.join(" ");
+        else phrases.push(cur.join(" "));
+      }
+    });
+    return phrases.length ? phrases : [romaji];
+  }
   function renderLyrics(){
     lyricsEl.innerHTML = "";
     lines.forEach(function(ln, i){
+      var end = (i + 1 < lines.length) ? lines[i+1].t : ln.t + 6;
+      var phrases = splitPhrases(ln.romaji);
+      var totalChars = phrases.reduce(function(a,p){ return a + p.length; }, 0) || 1;
+      var acc = 0;
+      ln.phrases = phrases.map(function(p){
+        var frac = p.length / totalChars;
+        var ph = { romaji: p, jp: toKana(p),
+                   start: ln.t + (end - ln.t) * acc,
+                   end: ln.t + (end - ln.t) * (acc + frac) };
+        acc += frac;
+        return ph;
+      });
       var div = document.createElement("div");
       div.className = "line";
-      var jp = document.createElement("div"); jp.className = "jp"; jp.textContent = ln.jp;
-      var rm = document.createElement("div"); rm.className = "romaji"; rm.textContent = ln.romaji;
+      var jp = document.createElement("div"); jp.className = "jp";
+      var rm = document.createElement("div"); rm.className = "romaji";
+      ln.phrases.forEach(function(ph){
+        [ [jp, ph.jp], [rm, ph.romaji] ].forEach(function(pair){
+          var sp = document.createElement("span");
+          sp.className = "phrase";
+          var inner = document.createElement("span");
+          inner.className = "filltxt"; inner.textContent = pair[1];
+          sp.appendChild(inner);
+          sp.title = "Toca para repetir esta frase";
+          sp.addEventListener("click", function(ev){
+            ev.stopPropagation();
+            if(playerReady){ player.seekTo(Math.max(0, ph.start - syncOffset), true); player.playVideo(); }
+          });
+          pair[0].appendChild(sp);
+          (ph.els = ph.els || []).push(sp);
+        });
+      });
       div.appendChild(jp); div.appendChild(rm);
       div.addEventListener("click", function(){
         if(playerReady){ player.seekTo(Math.max(0, ln.t - syncOffset), true); player.playVideo(); }
@@ -156,7 +230,7 @@
   /* ---------- YouTube IFrame API: un solo botón manda ---------- */
   window.onYouTubeIframeAPIReady = function(){
     player = new YT.Player("player", {
-      videoId: VIDEO_ID,
+      videoId: VIDEOS[mode],
       playerVars: { playsinline: 1, controls: 0, rel: 0, modestbranding: 1 },
       events: {
         onReady: function(){
@@ -168,7 +242,7 @@
         onStateChange: function(e){
           playing = (e.data === YT.PlayerState.PLAYING);
           playBtn.innerHTML = playing ? "⏸&nbsp; PAUSA" : "▶&nbsp; PLAY";
-          if(playing){ setStatus("Cantando… sigue la línea amarilla"); startLoop(); }
+          if(playing){ setStatus(mode === "full" ? "Escucha la melodía y canta con ella 🎵" : "Cantando… sigue la frase amarilla"); startLoop(); }
           else if(e.data === YT.PlayerState.ENDED){ setStatus("Terminó. Dale PLAY otra vez 🔁"); }
           else { setStatus("Pausa. Dale PLAY para seguir"); }
           updateClock();
@@ -185,6 +259,22 @@
     if(!playerReady) return;
     if(playing) player.pauseVideo(); else player.playVideo();
   });
+  function setMode(m){
+    if(m === mode) return;
+    mode = m;
+    document.getElementById("modeKaraoke").classList.toggle("on", m === "karaoke");
+    document.getElementById("modeFull").classList.toggle("on", m === "full");
+    if(playerReady){
+      var cur = player.getCurrentTime() || 0;
+      if(playing) player.loadVideoById({videoId: VIDEOS[m], startSeconds: cur});
+      else player.cueVideoById({videoId: VIDEOS[m], startSeconds: cur});
+    }
+    setStatus(m === "full"
+      ? "Canción completa con voz: escucha y practica la melodía 🎵"
+      : "Karaoke sin voz: dale PLAY y canta tú 🎤");
+  }
+  document.getElementById("modeKaraoke").addEventListener("click", function(){ setMode("karaoke"); });
+  document.getElementById("modeFull").addEventListener("click", function(){ setMode("full"); });
   document.getElementById("restartBtn").addEventListener("click", function(){
     if(playerReady){ player.seekTo(0, true); player.playVideo(); }
   });
@@ -214,13 +304,35 @@
       activeIdx = idx;
       if(idx >= 0 && playing) lines[idx].el.scrollIntoView({behavior:"smooth", block:"center"});
     }
-    /* Barrido amarillo: cuánto de la línea activa ya se cantó. */
+    /* Barrido amarillo POR FRASE: la frase actual se llena corrida,
+       las anteriores quedan amarillas, las próximas apagadas. */
     if(idx >= 0 && lines[idx]){
       var start = lines[idx].t;
       var end = (idx + 1 < lines.length) ? lines[idx+1].t : start + 6;
       var pct = Math.min(100, Math.max(0, (t - start) / Math.max(0.1, end - start) * 100));
       lines[idx].el.style.setProperty("--p", pct + "%");
+      (lines[idx].phrases || []).forEach(function(ph){
+        var state = t >= ph.end ? "sung" : (t >= ph.start ? "now" : "");
+        var pp = state === "now"
+          ? Math.min(100, Math.max(0, (t - ph.start) / Math.max(0.1, ph.end - ph.start) * 100)) : 0;
+        (ph.els || []).forEach(function(el){
+          el.classList.toggle("sung", state === "sung");
+          el.classList.toggle("now", state === "now");
+          if(state === "now") el.style.setProperty("--pp", pp + "%");
+          else el.style.removeProperty("--pp");
+        });
+      });
     }
+    /* Limpiar frases de líneas que ya no están activas */
+    lines.forEach(function(ln,i){
+      if(i !== idx && ln.phrases) ln.phrases.forEach(function(ph){
+        (ph.els || []).forEach(function(el){
+          el.classList.toggle("sung", i < idx);
+          el.classList.remove("now");
+          el.style.removeProperty("--pp");
+        });
+      });
+    });
   }
   function startLoop(){
     if(rafId) return;
