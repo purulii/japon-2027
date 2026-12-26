@@ -31,14 +31,29 @@
   #playerWrap{width:168px;height:95px;margin:12px auto 0;border-radius:12px;overflow:hidden;opacity:.9}
   #playerWrap iframe{width:100%;height:100%;border:0;display:block}
   main{max-width:640px;margin:0 auto;padding:18px 14px 45vh}
-  .line{padding:14px 16px;margin:6px 0;border-radius:16px;cursor:pointer;border:1px solid transparent;
-        transition:background .25s,border-color .25s,transform .25s;scroll-margin-top:240px}
-  .line .jp{font-size:30px;line-height:1.35;font-weight:700}
-  .line .romaji{font-size:19px;line-height:1.4;color:var(--muted);margin-top:3px}
-  .line.active{background:var(--card);border-color:var(--accent);transform:scale(1.02)}
-  .line.active .jp{color:var(--accent2)}
-  .line.active .romaji{color:var(--ink)}
-  .line.done{opacity:.45}
+  .line{position:relative;padding:14px 16px;margin:6px 0;border-radius:16px;cursor:pointer;border:2px solid transparent;
+        transition:background .25s,border-color .25s,transform .25s,opacity .25s;scroll-margin-top:240px;overflow:hidden}
+  .line .jp{font-size:30px;line-height:1.35;font-weight:700;position:relative;z-index:1}
+  .line .romaji{font-size:19px;line-height:1.4;color:var(--muted);margin-top:3px;position:relative;z-index:1}
+  /* Indicador de canto CORRIDO: el amarillo barre la línea de izquierda a
+     derecha en tiempo real (--p se actualiza cada frame), para saber
+     exactamente por dónde va el canto. Lo ya cantado = amarillo,
+     lo que falta = blanco/apagado. */
+  .line.active{background:linear-gradient(90deg,rgba(255,214,10,.28) var(--p,0%),rgba(255,214,10,.05) var(--p,0%));
+               border-color:#ffd60a;transform:scale(1.03);
+               box-shadow:0 0 0 3px rgba(255,214,10,.55),0 12px 34px rgba(255,214,10,.35)}
+  .line.active::before{content:"🎤 CANTA ESTA";display:inline-block;position:relative;z-index:1;
+               background:#ffd60a;color:#1a1400;font-size:12px;font-weight:900;letter-spacing:1.5px;
+               padding:3px 10px;border-radius:999px;margin-bottom:6px}
+  .line.active::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:var(--p,0%);
+               background:#ffd60a;border-radius:0 99px 99px 0}
+  .line.active .jp{background:linear-gradient(90deg,#ffd60a var(--p,0%),#fff7ea var(--p,0%));
+               -webkit-background-clip:text;background-clip:text;color:transparent}
+  .line.active .romaji{font-weight:700;
+               background:linear-gradient(90deg,#ffd60a var(--p,0%),#cbbfe8 var(--p,0%));
+               -webkit-background-clip:text;background-clip:text;color:transparent}
+  .line.next{opacity:.75;border-color:rgba(255,214,10,.35)}
+  .line.done{opacity:.4}
   footer{max-width:640px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13px;text-align:center}
   footer a{color:var(--accent2)}
 </style>
@@ -192,10 +207,19 @@
     if(idx !== activeIdx){
       lines.forEach(function(ln,i){
         ln.el.classList.toggle("active", i === idx);
+        ln.el.classList.toggle("next", i === idx + 1);
         ln.el.classList.toggle("done", i < idx);
+        if(i !== idx) ln.el.style.removeProperty("--p");
       });
       activeIdx = idx;
       if(idx >= 0 && playing) lines[idx].el.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    /* Barrido amarillo: cuánto de la línea activa ya se cantó. */
+    if(idx >= 0 && lines[idx]){
+      var start = lines[idx].t;
+      var end = (idx + 1 < lines.length) ? lines[idx+1].t : start + 6;
+      var pct = Math.min(100, Math.max(0, (t - start) / Math.max(0.1, end - start) * 100));
+      lines[idx].el.style.setProperty("--p", pct + "%");
     }
   }
   function startLoop(){
