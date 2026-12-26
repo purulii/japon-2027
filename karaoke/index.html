@@ -115,6 +115,22 @@
     full: "nuU2YHtxMik"     // Official Lyric Video, Pony Canyon (canción completa con voz)
   };
   var mode = "karaoke";
+  /* Sincronía medida contra el audio oficial de cada modo:
+     el lyric video con voz se atrasa poco a poco frente al karaoke
+     (0.02s al principio, 0.23s cerca del final), así que su reloj
+     se corrige con escala; el karaoke va directo. */
+  var MODE_TIMING = {
+    karaoke: { offset: 0, scale: 1 },
+    full:    { offset: 0, scale: 0.9992 }
+  };
+  function lyricTime(videoTime){
+    var mt = MODE_TIMING[mode];
+    return (videoTime - mt.offset) * mt.scale + syncOffset;
+  }
+  function videoTime(lyricT){
+    var mt = MODE_TIMING[mode];
+    return (lyricT - syncOffset) / mt.scale + mt.offset;
+  }
   var player = null, playerReady = false, playing = false;
   var lines = [];        // {t: segundos, romaji, jp, el}
   var activeIdx = -1, syncOffset = 0, rafId = null;
@@ -175,7 +191,10 @@
   function renderLyrics(){
     lyricsEl.innerHTML = "";
     lines.forEach(function(ln, i){
-      var end = (i + 1 < lines.length) ? lines[i+1].t : ln.t + 6;
+      var gapEnd = (i + 1 < lines.length) ? lines[i+1].t : ln.t + 6;
+      var sungDur = Math.min(gapEnd - ln.t, Math.max(1.8, ln.romaji.length * 0.19));
+      var end = ln.t + sungDur;
+      ln.sungEnd = end;
       var phrases = splitPhrases(ln.romaji);
       var totalChars = phrases.reduce(function(a,p){ return a + p.length; }, 0) || 1;
       var acc = 0;
@@ -201,7 +220,7 @@
           sp.title = "Toca para repetir esta frase";
           sp.addEventListener("click", function(ev){
             ev.stopPropagation();
-            if(playerReady){ player.seekTo(Math.max(0, ph.start - syncOffset), true); player.playVideo(); }
+            if(playerReady){ player.seekTo(Math.max(0, videoTime(ph.start)), true); player.playVideo(); }
           });
           pair[0].appendChild(sp);
           (ph.els = ph.els || []).push(sp);
@@ -209,7 +228,7 @@
       });
       div.appendChild(jp); div.appendChild(rm);
       div.addEventListener("click", function(){
-        if(playerReady){ player.seekTo(Math.max(0, ln.t - syncOffset), true); player.playVideo(); }
+        if(playerReady){ player.seekTo(Math.max(0, videoTime(ln.t)), true); player.playVideo(); }
       });
       ln.el = div;
       lyricsEl.appendChild(div);
@@ -261,14 +280,16 @@
   });
   function setMode(m){
     if(m === mode) return;
-    mode = m;
     document.getElementById("modeKaraoke").classList.toggle("on", m === "karaoke");
     document.getElementById("modeFull").classList.toggle("on", m === "full");
     if(playerReady){
-      var cur = player.getCurrentTime() || 0;
-      if(playing) player.loadVideoById({videoId: VIDEOS[m], startSeconds: cur});
-      else player.cueVideoById({videoId: VIDEOS[m], startSeconds: cur});
+      var lt = lyricTime(player.getCurrentTime() || 0);
+      mode = m;
+      var startAt = Math.max(0, videoTime(lt));
+      if(playing) player.loadVideoById({videoId: VIDEOS[m], startSeconds: startAt});
+      else player.cueVideoById({videoId: VIDEOS[m], startSeconds: startAt});
     }
+    mode = m;
     setStatus(m === "full"
       ? "Canción completa con voz: escucha y practica la melodía 🎵"
       : "Karaoke sin voz: dale PLAY y canta tú 🎤");
@@ -287,12 +308,23 @@
     player.seekTo(frac * (player.getDuration() || 312), true);
   });
 
+  var clockAnchor = { t: 0, at: 0 };
+  function smoothTime(){
+    var raw = player.getCurrentTime() || 0;
+    var now = performance.now();
+    if(!playing || Math.abs(raw - clockAnchor.t) > 0.35){
+      clockAnchor = { t: raw, at: now };
+      return raw;
+    }
+    if(raw !== clockAnchor.t) clockAnchor = { t: raw, at: now };
+    return clockAnchor.t + (now - clockAnchor.at) / 1000;
+  }
   function updateClock(){
     if(!playerReady) return;
-    var cur = player.getCurrentTime() || 0, dur = player.getDuration() || 312;
+    var cur = smoothTime(), dur = player.getDuration() || 312;
     fillEl.style.width = (dur ? (cur/dur*100) : 0) + "%";
     timeEl.textContent = fmt(cur) + " / " + fmt(dur);
-    var t = cur + syncOffset, idx = -1;
+    var t = lyricTime(cur), idx = -1;
     for(var i=0;i<lines.length;i++){ if(lines[i].t <= t) idx = i; else break; }
     if(idx !== activeIdx){
       lines.forEach(function(ln,i){
@@ -308,7 +340,7 @@
        las anteriores quedan amarillas, las próximas apagadas. */
     if(idx >= 0 && lines[idx]){
       var start = lines[idx].t;
-      var end = (idx + 1 < lines.length) ? lines[idx+1].t : start + 6;
+      var end = lines[idx].sungEnd || ((idx + 1 < lines.length) ? lines[idx+1].t : start + 6);
       var pct = Math.min(100, Math.max(0, (t - start) / Math.max(0.1, end - start) * 100));
       lines[idx].el.style.setProperty("--p", pct + "%");
       (lines[idx].phrases || []).forEach(function(ph){
